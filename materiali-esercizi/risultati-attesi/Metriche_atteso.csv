@@ -1,0 +1,8 @@
+Metrica,Formula,Valore
+Consegnati,Inviati - (Hard bounce + Soft bounce),4800
+Delivery rate,Consegnati / Inviati,96.00%
+Bounce rate,(Hard bounce + Soft bounce) / Inviati,4.00%
+Open rate,Aperture uniche / Consegnati,33.75%
+CTR,Click unici / Consegnati,5.63%
+CTOR,Click unici / Aperture uniche,16.67%
+Unsubscribe rate,Disiscrizioni / Consegnati,0.38%

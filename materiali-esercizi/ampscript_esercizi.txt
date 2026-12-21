@@ -1,0 +1,53 @@
+ESERCIZIO 7 - AMPscript per Aurora Outdoor
+==========================================
+
+Come usare questo file
+- Copia SOLO il testo compreso tra le righe ">>> INIZIO" e "<<< FINE".
+- Incollalo in un blocco HTML (o Code Snippet) di Content Builder.
+  Un blocco "Free Form" accetta in modo affidabile solo la forma inline %%=v(@variabile)=%%.
+- Controlla il risultato con Preview and Test > Subscriber Preview (C001, C002, C008).
+
+
+>>> INIZIO BLOCCO 1 - saluto con testo alternativo
+%%[
+/* Legge il nome dal campo FirstName della Data Extension */
+VAR @nome, @saluto
+SET @nome = AttributeValue("FirstName")
+IF Empty(@nome) THEN
+  SET @saluto = "Ciao,"
+ELSE
+  SET @saluto = Concat("Ciao ", ProperCase(@nome), ",")
+ENDIF
+]%%
+<p style="margin:0 0 16px 0;font-size:18px;font-weight:bold;">%%=v(@saluto)=%%</p>
+<<< FINE BLOCCO 1
+
+
+>>> INIZIO BLOCCO 2 - messaggio in base al livello (Tier)
+%%[
+VAR @tier
+SET @tier = AttributeValue("Tier")
+IF @tier == "Gold" THEN
+]%%
+<p style="margin:0 0 16px 0;">Accesso anticipato riservato ai clienti Gold.</p>
+%%[ ELSE ]%%
+<p style="margin:0 0 16px 0;">Scopri le novit&agrave; della collezione.</p>
+%%[ ENDIF ]%%
+<<< FINE BLOCCO 2
+
+
+>>> INIZIO BLOCCO 3 (bonus) - regione letta con Lookup
+%%[
+VAR @regione
+SET @regione = Lookup("ES_Contatti", "Regione", "ContactKey", _subscriberkey)
+IF Empty(@regione) THEN
+  SET @regione = "tutta Italia"
+ENDIF
+]%%
+<p style="margin:0 0 16px 0;">Novit&agrave; in arrivo nei negozi: %%=v(@regione)=%%.</p>
+<<< FINE BLOCCO 3
+
+
+ERRORE DA PROVOCARE (punto "rompi e ripara" della guida)
+- Nel blocco 2 cancella la riga "%%[ ENDIF ]%%" e apri l'anteprima: compare un errore di sintassi.
+- Rimetti la riga: l'anteprima torna corretta.

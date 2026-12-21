@@ -1,0 +1,4 @@
+ContactKey,FirstName,LastName,EmailAddress,Regione,Tier
+C001,Giulia,Ferrari,test1@tuodominio.example,Lombardia,Gold
+C002,Marco,Esposito,test2@tuodominio.example,Lazio,Silver
+C003,Sara,Colombo,test3@tuodominio.example,Piemonte,Bronze
