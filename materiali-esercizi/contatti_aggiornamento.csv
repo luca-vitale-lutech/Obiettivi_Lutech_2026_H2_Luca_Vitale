@@ -1,0 +1,4 @@
+ContactKey,FirstName,LastName,EmailAddress,Regione,Tier,Consenso,Test
+C005,Elena,Greco,elena.greco@example.com,Veneto,Gold,SI,NO
+C012,Silvia,Moretti,silvia.moretti@example.com,Lombardia,Silver,SI,NO
+C021,Laura,Bianchi,laura.bianchi@example.com,Veneto,Gold,SI,NO
