@@ -84,6 +84,16 @@ def test_cli_check_and_fail_on(tmp_path, capsys, monkeypatch):
     assert code == 0
 
 
+def test_markdown_report_shows_cited_tags_as_text(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    src = str(EXAMPLES / "aurora_newsletter_moderna.html")
+    assert cli.main(["check", src, "--no-render", "--out", str(tmp_path / "o")]) == 0
+    md = (tmp_path / "o" / "report.md").read_text(encoding="utf-8")
+    assert 'tabelle annidate (\\<table role="presentation">) con \\<td> affiancati' in md
+    assert "Foglio di stile esterno (\\<link>)" in md
+    assert "`<body>`" in md and "<table" not in md.replace("\\<table", "")
+
+
 def test_cli_errors_and_bench(tmp_path, capsys, monkeypatch):
     monkeypatch.chdir(tmp_path)
     assert cli.main(["check", "manca.html"]) == 2
@@ -123,5 +133,7 @@ def test_agent_that_does_not_finish_is_not_labelled_as_ai(tmp_path, capsys, monk
     assert cli.main(["--config", "c.yaml", "agent", src, "--out", str(tmp_path / "o")]) == 0
     out = capsys.readouterr().out
     assert "modalita': deterministico (agente AI qwen2.5:7b non completato)" in out
+    report_md = (tmp_path / "o" / "report.md").read_text(encoding="utf-8")
+    assert "## Note" in report_md and "Formato di risposta del modello inatteso" in report_md
     assert cli.main(["--config", "c.yaml", "agent", src, "--no-fallback", "--out", str(tmp_path / "o2")]) == 2
     assert (tmp_path / "o2" / "report.html").exists()

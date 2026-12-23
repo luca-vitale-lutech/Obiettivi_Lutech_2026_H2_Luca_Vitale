@@ -1,4 +1,4 @@
-"""Genera i documenti per il team: linee guida (.docx) e presentazione (.pptx).
+"""Genera i documenti per il team: linee guida e guida completa (.docx) e presentazione (.pptx).
 
 Uso (dalla cartella agente-email-qa):  python tools/genera_documenti.py
 Richiede: pip install -r requirements-dev.txt
@@ -32,6 +32,8 @@ OK, WARN, KO = PRGB(0x2E, 0x9E, 0x5B), PRGB(0xE0, 0xA1, 0x00), PRGB(0xD3, 0x3B, 
 
 # ------------------------------------------------------------------ docx da Markdown ---
 def _runs(par, text):
+    text = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", r"\1 (\2)", text)
+    text = re.sub(r"\[([^\]]+)\]\([^)\s]+\)", r"\1", text)
     for part in re.split(r"(\*\*[^*]+\*\*|`[^`]+`|\*[^*]+\*)", text):
         if not part:
             continue
@@ -65,6 +67,20 @@ def markdown_to_docx(md_path: Path, out_path: Path):
         elif line.startswith("## "):
             doc.add_heading(line[3:], 1)
             i += 1
+        elif line.startswith("### "):
+            doc.add_heading(line[4:], 2)
+            i += 1
+        elif line.startswith("```"):
+            i += 1
+            while i < len(lines) and not lines[i].startswith("```"):
+                par = doc.add_paragraph()
+                par.paragraph_format.space_after = Pt(0)
+                par.paragraph_format.left_indent = Cm(0.5)
+                run = par.add_run(lines[i])
+                run.font.name = "Consolas"
+                run.font.size = Pt(9)
+                i += 1
+            i += 1
         elif line.startswith("|"):
             rows = []
             while i < len(lines) and lines[i].startswith("|"):
@@ -92,7 +108,10 @@ def markdown_to_docx(md_path: Path, out_path: Path):
             _runs(par, line)
             i += 1
         elif re.match(r"\s*-\s", line):
-            _runs(doc.add_paragraph(style="List Bullet"), re.sub(r"^\s*-\s", "", line))
+            item = re.sub(r"^\s*-\s", "", line)
+            item = re.sub(r"^\[[xX]\]\s", "☑ ", re.sub(r"^\[ \]\s", "☐ ", item))
+            style = "List Bullet 2" if line.startswith(("  ", "\t")) else "List Bullet"
+            _runs(doc.add_paragraph(style=style), item)
             i += 1
         else:
             _runs(doc.add_paragraph(), line)
@@ -239,7 +258,7 @@ def build_deck(out_path: Path):
     rows = [("Accuratezza sul golden set", f"{bench['casi_corretti']}/{bench['casi']} email · precisione {bench['precisione_pct']:.0f}% · richiamo {bench['richiamo_pct']:.0f}%"),
             ("Test automatici", f"{n_tests} test, nessuna chiamata di rete reale"),
             ("Tempo di elaborazione automatica", f"{avg_s:.1f} s in media ({len(runs)} esecuzioni, analisi + 9 anteprime)"),
-            ("Riduzione del tempo operatore", "[da completare con la baseline manuale: python -m email_qa tempi]"),
+            ("Riduzione del tempo operatore", "[da completare con la baseline manuale: sezione «Tempo risparmiato» del run]"),
             ("Validazione su client e tenant reali", "[da completare: caselle seed, asset Marketing Cloud, SharePoint]")]
     for n, (a, b) in enumerate(rows):
         _rect(s, 0.7, 1.9 + n * 1.0, 4.3, 0.8, NAVY if n < 3 else ORANGE, a, 15)
@@ -257,8 +276,9 @@ def build_deck(out_path: Path):
 def main():
     docs = ROOT / "docs"
     markdown_to_docx(docs / "LINEE_GUIDA_UTILIZZO.md", docs / "LINEE_GUIDA_UTILIZZO.docx")
+    markdown_to_docx(docs / "GUIDA_COMPLETA.md", docs / "GUIDA_COMPLETA.docx")
     build_deck(docs / "PRESENTAZIONE_TEAM.pptx")
-    print("Creati LINEE_GUIDA_UTILIZZO.docx e PRESENTAZIONE_TEAM.pptx in", docs)
+    print("Creati LINEE_GUIDA_UTILIZZO.docx, GUIDA_COMPLETA.docx e PRESENTAZIONE_TEAM.pptx in", docs)
 
 
 if __name__ == "__main__":

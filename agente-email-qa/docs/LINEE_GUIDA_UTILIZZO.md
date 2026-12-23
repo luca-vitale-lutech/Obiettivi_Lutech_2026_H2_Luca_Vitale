@@ -20,7 +20,7 @@ Controlla un'email di Marketing Cloud **prima dell'invio** e dice, per Gmail, Ou
 ## Uso online in 3 passi (opzione A)
 
 1. Nel repository vai su **Actions → Agente QA email (online) → Run workflow**.
-2. In **sorgente** scrivi `mc:name:Nome dell'email` oppure il percorso di un HTML caricato nel repository. Lascia **modalita** su `agent` e premi **Run workflow**.
+2. In **Email da verificare** scrivi `mc:name:Nome dell'email`, oppure il nome di un file HTML caricato nella cartella `agente-email-qa/email-da-verificare` (*Add file → Upload files*). Lascia la modalità su `agent` e premi **Run workflow**.
 3. Dopo circa 30 secondi apri il run:
    - il riepilogo mostra l'esito per client e i problemi da correggere;
    - l'artifact `report-qa-email` contiene il report HTML con gli screenshot.

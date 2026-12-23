@@ -111,3 +111,19 @@ def test_llm_client_builds_openai_request_and_handles_errors(stub_session):
     stub_session.add("POST", "/chat/completions", StubResponse(500))
     with pytest.raises(LLMError):
         client.chat([])
+
+
+def test_llm_client_retries_without_temperature_and_explains_errors(stub_session):
+    rejected = StubResponse(400, {"error": {"message": "Unsupported value: 'temperature' does not support 0.0 with this model."}})
+    ok = StubResponse(200, {"choices": [{"message": {"role": "assistant", "content": "ok"}}]})
+    stub_session.add("POST", "/chat/completions", rejected, ok, ok)
+    client = LLMClient("https://risorsa.openai.azure.com/openai/v1", "gpt-5-mini", "chiave-segreta", session=stub_session)
+    assert client.chat([{"role": "user", "content": "x"}])["content"] == "ok"
+    assert client.chat([{"role": "user", "content": "y"}])["content"] == "ok"
+    sent = [c["json"] for c in stub_session.calls]
+    assert "temperature" in sent[0] and "temperature" not in sent[1] and "temperature" not in sent[2]
+    stub_session.routes.clear()
+    stub_session.add("POST", "/chat/completions",
+                     StubResponse(401, {"error": {"code": "401", "message": "Access denied: chiave-segreta is invalid"}}))
+    with pytest.raises(LLMError, match=r"HTTP 401\): Access denied: \[REDACTED\] is invalid"):
+        client.chat([])

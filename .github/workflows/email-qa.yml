@@ -1,26 +1,26 @@
 # Agente QA email eseguito online su GitHub Actions: nessuna installazione sul PC.
-# Avvio: tab Actions > "Agente QA email (online)" > Run workflow. Il report e' nel riepilogo
-# del run e nell'artifact "report-qa-email" (HTML + screenshot).
+# Avvio: tab Actions > "Agente QA email (online)" > Run workflow.
+# Guida passo passo: agente-email-qa/docs/GUIDA_COMPLETA.md
 name: Agente QA email (online)
 
 on:
   workflow_dispatch:
     inputs:
       sorgente:
-        description: "Email: percorso nel repo (es. agente-email-qa/esempi/aurora_newsletter_primavera.html) oppure mc:ID / mc:name:Nome asset"
+        description: "Email da verificare: nome del file caricato in agente-email-qa/email-da-verificare, oppure mc:name:Nome email (Marketing Cloud)"
         required: true
-        default: agente-email-qa/esempi/aurora_newsletter_primavera.html
+        default: aurora_newsletter_primavera.html
       modalita:
-        description: "agent = agente AI (richiede il secret LLM_BASE_URL); check = solo motore di regole"
+        description: "agent = agente AI (serve il secret LLM_BASE_URL); check = solo regole"
         type: choice
         options: [agent, check]
         default: agent
       link:
-        description: "Verifica che i link rispondano"
+        description: "Verifica anche i link"
         type: boolean
         default: true
       sharepoint:
-        description: "Carica il report su SharePoint (secret M365_* e variabili SHAREPOINT_*)"
+        description: "Carica il report su SharePoint (servono i secret M365_* e le variabili SHAREPOINT_*)"
         type: boolean
         default: false
 
@@ -52,9 +52,9 @@ jobs:
       SHAREPOINT_HOSTNAME: ${{ vars.SHAREPOINT_HOSTNAME }}
       SHAREPOINT_SITE_PATH: ${{ vars.SHAREPOINT_SITE_PATH }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
@@ -86,15 +86,31 @@ jobs:
               hostname: ${SHAREPOINT_HOSTNAME}
               site_path: ${SHAREPOINT_SITE_PATH}
               folder: Report-QA-Email
+          metrics:
+            # online: compilazione del modulo, attesa del run, download e lettura del report
+            operator_overhead_minutes: 3.0
           YAML
+          mkdir -p output/metrics
+          cp metrics/baseline_manuale.csv output/metrics/
 
       - name: Verifica email
         run: |
           set -o pipefail
           src="$SORGENTE"
           case "$src" in
-            mc:*|/*) ;;
-            *) src="$GITHUB_WORKSPACE/$src" ;;
+            mc:*) ;;
+            *)
+              found=""
+              for cand in "email-da-verificare/$src" "email-da-verificare/$src.html" "esempi/$src" "$src" "$GITHUB_WORKSPACE/$src"; do
+                if [ -f "$cand" ]; then found="$cand"; break; fi
+              done
+              if [ -z "$found" ]; then
+                echo "::error::File non trovato: $SORGENTE. Caricalo nella cartella agente-email-qa/email-da-verificare e scrivi solo il nome del file (maiuscole e minuscole contano)."
+                echo "File presenti in agente-email-qa/email-da-verificare:"
+                ls -1 email-da-verificare | grep -iE '\.html?$' || echo "(nessuno)"
+                exit 1
+              fi
+              src="$found" ;;
           esac
           cmd="$MODALITA"
           if [ "$cmd" = "agent" ] && [ -z "$LLM_BASE_URL" ]; then
@@ -111,13 +127,29 @@ jobs:
         if: always()
         run: |
           report=$(ls -t output/*/report.md 2>/dev/null | head -1)
-          if [ -n "$report" ]; then
-            grep -v '^!\[' "$report" >> "$GITHUB_STEP_SUMMARY"
-          elif [ -f console.txt ]; then
-            { echo '```'; cat console.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          fi
+          {
+            if [ -n "$report" ]; then
+              grep -v '^!\[' "$report"
+              if [ -f console.txt ] && grep -q '^SharePoint: ' console.txt; then
+                echo
+                grep '^SharePoint: ' console.txt | sed 's/^SharePoint: /**Report su SharePoint:** /'
+              fi
+              echo
+              echo '## Tempo risparmiato'
+              echo
+              echo '```'
+              python -m email_qa tempi || true
+              echo '```'
+              echo
+              echo 'Report completo con le anteprime: artifact **report-qa-email** in fondo a questa pagina (scarica lo zip e apri report.html).'
+            else
+              echo '## Nessun report prodotto'
+              echo
+              echo "Apri il job **qa** e poi il passo **Verifica email** per leggere l'errore."
+            fi
+          } | tee -a "$GITHUB_STEP_SUMMARY"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: report-qa-email

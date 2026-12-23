@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import base64
 import json
+import re
 from datetime import datetime
 from html import escape
 from pathlib import Path
@@ -12,6 +13,17 @@ from .analyzer import summarize
 SEV_LABEL = {"alta": "ALTA", "media": "MEDIA", "bassa": "BASSA"}
 VERDICT_CLASS = {"OK": "ok", "ATTENZIONE": "warn", "KO": "ko"}
 SUPPORT_LABEL = {"y": "si", "a": "parziale", "n": "NO", "u": "?"}
+_CODE_SPAN = re.compile(r"(`[^`]*`)")
+
+
+def _md(text, cell: bool = False) -> str:
+    """Testo per il Markdown: i tag citati (<td>, <link>…) restano testo invece di diventare HTML su GitHub."""
+    text = " ".join(str(text).split()) if cell else str(text)
+    parts = _CODE_SPAN.split(text)
+    for i in range(0, len(parts), 2):   # fuori dagli span di codice
+        parts[i] = parts[i].replace("<", "\\<")
+    out = "".join(parts)
+    return out.replace("|", "\\|") if cell else out
 
 CSS = """
 body{font-family:Arial,Helvetica,sans-serif;margin:0;background:#f2f4f5;color:#1d2b36}
@@ -163,11 +175,13 @@ def render_md(s) -> str:
     for c, v in s.verdicts().items():
         lines.append(f"- {s.kb['clients'][c]}: **{v}**")
     lines += ["", f"Problemi: {counts['alta']} alta, {counts['media']} media, {counts['bassa']} bassa.", ""]
+    if s.notes:
+        lines += ["## Note", ""] + [f"- {_md(n)}" for n in s.notes] + [""]
     if s.ai.get("summary"):
-        lines += ["## Commento AI", "", s.ai["summary"], ""]
+        lines += ["## Commento AI", "", _md(s.ai["summary"]), ""]
     lines += ["## Problemi", "", "| ID | Gravita' | Problema | Come correggere |", "|---|---|---|---|"]
     for f in s.base_findings:
-        lines.append(f"| {f.id} | {f.severity} | {f.title}: {f.detail} | {f.fix} |".replace("\n", " "))
+        lines.append(f"| {_md(f.id, True)} | {f.severity} | {_md(f'{f.title}: {f.detail}', True)} | {_md(f.fix, True)} |")
     return "\n".join(lines) + "\n"
 
 
