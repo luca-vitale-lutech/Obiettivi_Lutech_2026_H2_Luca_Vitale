@@ -98,7 +98,15 @@ def cmd_agent(args) -> int:
         if args.seed and not session.seeded:
             session.seed_test()
         print(f"Agente AI: {info['steps']} chiamate agli strumenti ({', '.join(info['tools'])})")
-        mode = f"agente AI ({lc['model']})"
+        if info["completed_by_ai"]:
+            mode = f"agente AI ({lc['model']})"
+        else:
+            mode = f"deterministico (agente AI {lc['model']} non completato)"
+            if args.no_fallback:
+                paths = session.finalize(mode=mode, upload=args.upload)
+                _print_result(session, paths, args)
+                print(f"Errore: l'agente AI ({lc['model']}) non ha completato il report.", file=sys.stderr)
+                return 2
     paths = session.finalize(mode=mode, upload=args.upload)
     return _print_result(session, paths, args)
 
@@ -145,7 +153,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     a = sub.add_parser("agent", help="agente AI che pilota il controllo")
     common(a)
-    a.add_argument("--no-fallback", action="store_true", help="errore se il modello non risponde (niente modalita' deterministica)")
+    a.add_argument("--no-fallback", action="store_true", help="errore (codice 2) se il modello non risponde o non completa il report")
     a.set_defaults(func=cmd_agent)
 
     b = sub.add_parser("bench", help="verifica di accuratezza sul golden set")

@@ -1,0 +1,126 @@
+# Agente QA email eseguito online su GitHub Actions: nessuna installazione sul PC.
+# Avvio: tab Actions > "Agente QA email (online)" > Run workflow. Il report e' nel riepilogo
+# del run e nell'artifact "report-qa-email" (HTML + screenshot).
+name: Agente QA email (online)
+
+on:
+  workflow_dispatch:
+    inputs:
+      sorgente:
+        description: "Email: percorso nel repo (es. agente-email-qa/esempi/aurora_newsletter_primavera.html) oppure mc:ID / mc:name:Nome asset"
+        required: true
+        default: agente-email-qa/esempi/aurora_newsletter_primavera.html
+      modalita:
+        description: "agent = agente AI (richiede il secret LLM_BASE_URL); check = solo motore di regole"
+        type: choice
+        options: [agent, check]
+        default: agent
+      link:
+        description: "Verifica che i link rispondano"
+        type: boolean
+        default: true
+      sharepoint:
+        description: "Carica il report su SharePoint (secret M365_* e variabili SHAREPOINT_*)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: agente-email-qa
+    env:
+      SORGENTE: ${{ inputs.sorgente }}
+      MODALITA: ${{ inputs.modalita }}
+      LINK: ${{ inputs.link }}
+      SHAREPOINT: ${{ inputs.sharepoint }}
+      LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
+      LLM_MODEL: ${{ secrets.LLM_MODEL }}
+      LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+      MC_SUBDOMAIN: ${{ secrets.MC_SUBDOMAIN }}
+      MC_CLIENT_ID: ${{ secrets.MC_CLIENT_ID }}
+      MC_CLIENT_SECRET: ${{ secrets.MC_CLIENT_SECRET }}
+      MC_ACCOUNT_ID: ${{ secrets.MC_ACCOUNT_ID }}
+      M365_TENANT_ID: ${{ secrets.M365_TENANT_ID }}
+      M365_CLIENT_ID: ${{ secrets.M365_CLIENT_ID }}
+      M365_CLIENT_SECRET: ${{ secrets.M365_CLIENT_SECRET }}
+      SHAREPOINT_HOSTNAME: ${{ vars.SHAREPOINT_HOSTNAME }}
+      SHAREPOINT_SITE_PATH: ${{ vars.SHAREPOINT_SITE_PATH }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: agente-email-qa/requirements.txt
+
+      - name: Installa dipendenze (sul runner, non sul PC)
+        run: pip install -q -r requirements.txt
+
+      - name: Configurazione dai secret
+        run: |
+          cat > config.yaml <<'YAML'
+          output_dir: output
+          metrics_dir: output/metrics
+          subscriber: ../materiali-esercizi/contatti_esercizio.csv:C001
+          llm:
+            base_url: ${LLM_BASE_URL}
+            model: ${LLM_MODEL}
+            api_key: ${LLM_API_KEY}
+          marketing_cloud:
+            subdomain: ${MC_SUBDOMAIN}
+            client_id: ${MC_CLIENT_ID}
+            client_secret: ${MC_CLIENT_SECRET}
+            account_id: ${MC_ACCOUNT_ID}
+          microsoft365:
+            tenant_id: ${M365_TENANT_ID}
+            client_id: ${M365_CLIENT_ID}
+            client_secret: ${M365_CLIENT_SECRET}
+            sharepoint:
+              hostname: ${SHAREPOINT_HOSTNAME}
+              site_path: ${SHAREPOINT_SITE_PATH}
+              folder: Report-QA-Email
+          YAML
+
+      - name: Verifica email
+        run: |
+          set -o pipefail
+          src="$SORGENTE"
+          case "$src" in
+            mc:*|/*) ;;
+            *) src="$GITHUB_WORKSPACE/$src" ;;
+          esac
+          cmd="$MODALITA"
+          if [ "$cmd" = "agent" ] && [ -z "$LLM_BASE_URL" ]; then
+            echo "::notice::Secret LLM_BASE_URL non impostato: eseguo il controllo deterministico (check)."
+            cmd="check"
+          fi
+          export LLM_MODEL="${LLM_MODEL:-gpt-4.1-mini}"
+          args=()
+          [ "$LINK" = "true" ] && args+=(--links)
+          [ "$SHAREPOINT" = "true" ] && args+=(--upload)
+          python -m email_qa "$cmd" "$src" "${args[@]}" | tee console.txt
+
+      - name: Riepilogo nel run
+        if: always()
+        run: |
+          report=$(ls -t output/*/report.md 2>/dev/null | head -1)
+          if [ -n "$report" ]; then
+            grep -v '^!\[' "$report" >> "$GITHUB_STEP_SUMMARY"
+          elif [ -f console.txt ]; then
+            { echo '```'; cat console.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: report-qa-email
+          path: agente-email-qa/output
+          retention-days: 7
+          if-no-files-found: ignore

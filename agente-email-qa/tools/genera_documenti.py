@@ -197,7 +197,7 @@ def build_deck(out_path: Path):
         _rect(s, 0.5 + n * 2.5, 2.3, 2.2, 1.3, NAVY, t, 15)
         if n < len(flow) - 1:
             _text(s, 2.65 + n * 2.5, 2.55, 0.4, 0.6, "➜", 24, True, ORANGE)
-    _rect(s, 3.0, 4.4, 7.3, 1.0, ORANGE, "Modello AI (locale con Ollama): decide gli strumenti, propone correzioni, scrive il commento", 16)
+    _rect(s, 3.0, 4.4, 7.3, 1.0, ORANGE, "Modello AI (Ollama in locale o Azure OpenAI): decide gli strumenti, propone correzioni, scrive il commento", 16)
     _text(s, 0.8, 5.8, 11.8, 0.9, "Integrazioni: Marketing Cloud (REST) · Microsoft 365 (Graph: SharePoint e caselle) · IMAP per Gmail/Yahoo/iCloud", 16, False, GREY)
 
     s = _new(prs, "Accuratezza: le regole decidono, l'AI spiega", "Tre protezioni contro gli errori del modello")
@@ -233,7 +233,7 @@ def build_deck(out_path: Path):
                                 ("Altri provider", "Gmail, Yahoo, iCloud via IMAP: arrivo, spam, SPF/DKIM/DMARC")]):
         _rect(s, 0.7 + n * 4.1, 2.0, 3.8, 0.9, NAVY, h, 18)
         _text(s, 0.7 + n * 4.1, 3.1, 3.8, 2.4, t, 17)
-    _text(s, 0.7, 5.6, 12, 1, "Credenziali solo in variabili d'ambiente · permessi minimi (Sites.Selected, caselle seed) · il modello può restare in locale.", 16, False, GREY)
+    _text(s, 0.7, 5.6, 12, 1, "Credenziali in variabili d'ambiente o secret · permessi minimi (Sites.Selected, caselle seed) · uso sul PC oppure online (GitHub Actions).", 16, False, GREY)
 
     s = _new(prs, "Risultati", "Misure effettuate in fase di sviluppo")
     rows = [("Accuratezza sul golden set", f"{bench['casi_corretti']}/{bench['casi']} email · precisione {bench['precisione_pct']:.0f}% · richiamo {bench['richiamo_pct']:.0f}%"),

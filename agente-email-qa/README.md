@@ -1,6 +1,6 @@
 # Agente QA per email Marketing Cloud
 
-Agente AI locale che verifica **in pochi secondi e senza interventi manuali** se un'email di Marketing Cloud si vede bene nei principali provider di posta: Gmail, Outlook (desktop e web), Apple Mail, Yahoo.
+Agente AI che verifica **in pochi secondi e senza interventi manuali** se un'email di Marketing Cloud si vede bene nei principali provider di posta: Gmail, Outlook (desktop e web), Apple Mail, Yahoo. Funziona in locale oppure online su GitHub Actions, senza installare nulla.
 Realizza l'obiettivo **What 2 – Sviluppo di una soluzione basata su AI per l'automazione di un'attività progettuale** (stato dei livelli e punti ancora aperti in [`docs/OBIETTIVO_WHAT2.md`](docs/OBIETTIVO_WHAT2.md)).
 
 ## Il processo che automatizza
@@ -26,7 +26,34 @@ Prima della consegna di una campagna, l'operatore: invia l'email di test a più 
 - gli ID di problema citati dall'AI sono controllati: quelli inesistenti vengono scartati e segnalati;
 - se il modello non risponde o non completa il lavoro, il report viene prodotto comunque in modalità deterministica.
 
-## Installazione
+## Uso online, senza installare nulla (GitHub Actions)
+
+Il workflow [`.github/workflows/email-qa.yml`](../.github/workflows/email-qa.yml) esegue l'agente su un runner GitHub, che ha già Python e Chrome. Sul PC serve solo il browser.
+
+1. Repository → **Actions** → **Agente QA email (online)** → **Run workflow**. Il pulsante compare quando il workflow è sul branch principale.
+2. Compila i campi:
+   - **sorgente**: percorso di un HTML nel repository (caricabile da *Add file → Upload files*) oppure `mc:name:Nome asset`;
+   - **modalita**: `agent` oppure `check`;
+   - **link** e **sharepoint**: le opzioni da attivare.
+3. Dopo circa 30 secondi trovi l'esito per client e l'elenco dei problemi nel riepilogo del run. Il report HTML con gli screenshot è nell'artifact `report-qa-email`, conservato 7 giorni.
+
+Configurazione in *Settings → Secrets and variables → Actions*:
+
+| Nome | Tipo | Serve per |
+|---|---|---|
+| `LLM_BASE_URL`, `LLM_MODEL`, `LLM_API_KEY` | secret | modalità `agent`. Esempio con Azure OpenAI v1: `https://<risorsa>.openai.azure.com/openai/v1`, nome del deployment, chiave. Senza questi secret il workflow esegue `check`. |
+| `MC_SUBDOMAIN`, `MC_CLIENT_ID`, `MC_CLIENT_SECRET`, `MC_ACCOUNT_ID` | secret | sorgente `mc:…` |
+| `M365_TENANT_ID`, `M365_CLIENT_ID`, `M365_CLIENT_SECRET` | secret | upload su SharePoint |
+| `SHAREPOINT_HOSTNAME`, `SHAREPOINT_SITE_PATH` | variabile | upload su SharePoint |
+
+Cose da sapere sull'uso online:
+
+- **Visibilità dei dati.** In un repository pubblico log, riepilogo e artifact sono visibili a chiunque. Per email reali di clienti usa un repository privato o aziendale.
+- **Dove va l'HTML.** In modalità `agent` l'HTML dell'email viene inviato al servizio indicato in `LLM_BASE_URL`.
+- **Modello AI.** GitHub Models è stato ritirato il 30/07/2026 e non è utilizzabile come modello.
+- **Invio reale.** L'invio alle caselle seed (`--seed`) richiede l'elenco delle caselle in `config.yaml`, quindi online non è attivo.
+
+## Installazione locale (alternativa)
 
 Richiede Python ≥ 3.10 e Chrome o Edge installato (per le anteprime).
 
@@ -99,7 +126,7 @@ email_qa/
 esempi/        email di esempio Aurora Outdoor + golden/ (accuratezza) + report-esempio/
 metrics/       runs.csv (tempi automatici) e baseline_manuale.csv (da compilare)
 docs/          linee guida per i colleghi, presentazione, stato dell'obiettivo
-tests/         69 test (pytest)
+tests/         70 test (pytest)
 tools/         genera_documenti.py (docx e pptx)
 ```
 
