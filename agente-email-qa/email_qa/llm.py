@@ -67,4 +67,4 @@ class LLMClient:
             err = data.get("error")
             msg = err.get("message", "") if isinstance(err, dict) else (err if isinstance(err, str) else data.get("message", ""))
         text = " ".join(str(msg or getattr(r, "text", "") or "").split())[:300]
-        return text.replace(self.api_key, "[REDACTED]") if self.api_key else text
+        return text.replace(self.api_key, "[REDACTED]") if len(self.api_key or "") >= 8 else text
