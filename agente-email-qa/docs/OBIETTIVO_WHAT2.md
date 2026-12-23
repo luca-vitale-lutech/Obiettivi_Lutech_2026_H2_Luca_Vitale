@@ -9,7 +9,7 @@
 |---|---|---|---|
 | **3** | Processo ripetitivo individuato + PoC basato su AI | Fatto | [`README.md`](../README.md): processo, architettura, limiti |
 | **3** | Script / prompt strutturati che automatizzano almeno una fase | Fatto | `python -m email_qa check/agent`; prompt di sistema e strumenti in `email_qa/agent.py` |
-| **3** | Collaudo su almeno 1 caso d'uso reale | Fatto *(sui materiali dell'obiettivo 3)* | `template_base.html` (ES_Template_Base) e newsletter Aurora Outdoor in [`esempi/report-esempio`](../esempi/report-esempio); 70 test automatici |
+| **3** | Collaudo su almeno 1 caso d'uso reale | Fatto *(sui materiali dell'obiettivo What 1)*; **consigliato anche su un'email reale di progetto** | `template_base.html` (ES_Template_Base) e newsletter Aurora Outdoor in [`esempi/report-esempio`](../esempi/report-esempio); 72 test automatici |
 | **3** | Presentazione al team | Materiale pronto, **da svolgere** | [`PRESENTAZIONE_TEAM.pptx`](PRESENTAZIONE_TEAM.pptx) (10 minuti, demo inclusa) |
 | **4** | Soluzione funzionante integrata con Marketing Cloud e/o Microsoft 365 | Codice pronto e testato con risposte simulate; **da validare sul tenant** | `mc.py` (Content Builder, Transactional Messaging), `graph.py` (SharePoint, caselle M365), `seed.py` (IMAP) |
 | **4** | Riduzione documentata dei tempi ≥ 30 % | Strumento di misura pronto; **serve la baseline manuale** | `python -m email_qa tempi` + protocollo qui sotto |
@@ -24,25 +24,30 @@
 - **Template reale** `template_base.html`: 5 client OK, 1 solo avviso di gravità bassa (`<title>` vuoto).
 - **Newsletter “moderna”** (flex, position, sfondo CSS, WebP…): Gmail, Outlook desktop, Outlook web e Yahoo **KO**, Apple Mail ATTENZIONE; 5 problemi alti, 14 medi, 6 bassi.
 - **Tempo di elaborazione automatica:** 2,1–2,6 secondi per analisi e 9 anteprime (9 esecuzioni in [`metrics/runs.csv`](../metrics/runs.csv)).
-- **Esecuzione online:** il workflow GitHub Actions (avvio manuale, newsletter di primavera, link inclusi) ha completato il job in 26 secondi, di cui 5,8 secondi di verifica. Ha prodotto report e 9 screenshot senza installare nulla sul PC.
-- **Test:** 70 test automatici (`python -m pytest -q`), nessuna chiamata di rete reale.
+- **Esecuzione online:** il workflow su `main` (avvio manuale, newsletter di primavera, link inclusi) ha completato il run in 37 secondi complessivi e ha prodotto riepilogo, report e 9 screenshot, senza installare nulla sul PC.
+- **Test:** 72 test automatici (`python -m pytest -q`), nessuna chiamata di rete reale.
 
 ## Cosa serve da te (non posso farlo io)
 
-0. **Uso online.** Fai il merge della PR in `main`: solo così compare il pulsante *Run workflow* in Actions. Poi rendi il repository privato, oppure spostalo nell'organizzazione aziendale, prima di analizzare email reali: oggi è pubblico, quindi log e report sarebbero visibili a tutti. Infine inserisci i secret elencati nel [README](../README.md#uso-online-senza-installare-nulla-github-actions).
-1. **Baseline manuale (livelli 4 e 5).** Cronometra 2–3 verifiche manuali complete su email reali, con lo stesso perimetro dell'agente (stessi client, desktop e mobile, report finale) e registrale in `metrics/baseline_manuale.csv` (`data,operatore,email,minuti,note`). Poi `python -m email_qa tempi` calcola la riduzione. Il tempo automatico include 2 minuti di overhead per avvio e lettura del report (modificabile in `config.yaml`) e **non** conta l'attesa non presidiata dell'invio reale. Con questo criterio la soglia del 50 % si supera se il processo manuale dura più di circa 4 minuti: la misura reale lo documenta.
-2. **Modello AI.** Online servono un endpoint aziendale compatibile OpenAI e i secret `LLM_BASE_URL`, `LLM_MODEL` e `LLM_API_KEY`. Esempio con Azure OpenAI: `https://<risorsa>.openai.azure.com/openai/v1`, nome del deployment, chiave. In alternativa, sul PC, si usano Ollama e un modello con tool calling. GitHub Models è stato ritirato il 30/07/2026 e non è utilizzabile. Verifica con l'IT che l'HTML delle email dei clienti possa essere inviato al servizio scelto. Io non ho potuto eseguire un modello reale: la modalità `agent` è provata solo con un modello simulato. Lancia l'agente su 2–3 email e controlla i commenti e le correzioni.
-3. **Marketing Cloud.** Crea un Installed Package “API Integration” (Content Builder: Saved Content Read; Email: Send) e una Email Definition transazionale che punta all'asset da testare; imposta `marketing_cloud.*` e `MC_*`. Verifica una volta `mc:name:…` su un asset reale, in particolare se è basato su template con slot e blocchi.
-4. **Microsoft 365.** Registra un'app in Entra ID con `Sites.Selected` (concesso solo al sito del team) e, se usi l'invio reale, `Mail.Read` limitato alle caselle seed con una Application Access Policy; imposta `microsoft365.*`.
-5. **Caselle seed.** Crea 3–5 caselle di test (Gmail, Outlook.com, Yahoo, iCloud, M365) con password per app/IMAP abilitato e inseriscile in `seed.mailboxes`. Non usare indirizzi di clienti.
-6. **Validazione dell'accuratezza (livello 5).** Esegui l'agente su almeno 10 email reali di campagne passate, fai verificare i risultati a un collega sui client veri e annota falsi positivi e difetti mancati. Ogni errore diventa un caso nel golden set (`NOME.html` + `NOME.expected.json`) e una correzione delle regole; l'obiettivo “zero rework” si considera raggiunto quando `bench` resta al 100 % e i controlli sulle email reali non producono più errori.
-7. **Presentazione.** Fissa la presentazione agli allineamenti interni usando `PRESENTAZIONE_TEAM.pptx` (completa la slide dei risultati con i tuoi tempi) e carica su SharePoint le linee guida (`LINEE_GUIDA_UTILIZZO.docx`) e, se vuoi, il report di esempio.
+La [guida completa](GUIDA_COMPLETA.md) descrive ogni passo con link diretti e testi pronti da inviare all'IT. In sintesi:
+
+0. **Repository privato.** Oggi il repository è pubblico. Prima di analizzare email reali rendilo privato oppure spostalo nell'organizzazione aziendale (guida, sezione 5.1).
+1. **Baseline manuale (livelli 4 e 5).** Cronometra 2–3 verifiche manuali complete su email reali, con lo stesso perimetro dell'agente (stessi client, desktop e mobile, report finale). Registrale in `metrics/baseline_manuale.csv` (`data,operatore,email,minuti,note`); puoi farlo anche dal browser (guida, sezione 6). Ogni run online mostra il confronto nella sezione *Tempo risparmiato* del riepilogo; dal PC lo calcola `python -m email_qa tempi`.
+   - Il tempo automatico include un tempo fisso per avvio e lettura del report: 3 minuti online, 2 dal PC.
+   - Non conta l'attesa non presidiata dell'invio reale.
+   - Con questo criterio la soglia del 50 % si supera se la verifica manuale dura più di circa 6 minuti online, o 4 dal PC. La misura reale lo documenta.
+2. **Modello AI.** Online servono un endpoint aziendale compatibile con OpenAI, per esempio Azure OpenAI, e i secret `LLM_BASE_URL`, `LLM_MODEL` e `LLM_API_KEY` (guida, sezione 5.2). Dal PC si può usare anche Ollama. GitHub Models è stato ritirato il 30/07/2026 e non è utilizzabile. Verifica con l'IT che l'HTML delle email dei clienti possa essere inviato al servizio scelto. La modalità `agent` è stata provata solo con un modello simulato: lanciala su 2–3 email e controlla commenti e correzioni.
+3. **Marketing Cloud.** Per leggere le email serve un Installed Package con componente API Integration Server-to-Server e permessi in sola lettura: Email, Saved Content, Documents and Images (guida, sezione 5.3). Per l'invio reale dal PC servono anche Email: Send e una Email Definition transazionale che punta all'asset da testare. Verifica una volta `mc:name:…` su un asset reale, in particolare se è basato su template con slot e blocchi.
+4. **Microsoft 365.** Per il report su SharePoint serve un'app Entra ID con `Sites.Selected` e ruolo *write* solo sul sito del team (guida, sezione 5.4). Per l'invio reale dal PC serve anche `Mail.Read`, limitato alle caselle seed con una Application Access Policy.
+5. **Caselle seed (solo dal PC, facoltativo).** Crea 3–5 caselle di test (Gmail, Outlook.com, Yahoo, iCloud, M365) con password per app o IMAP abilitato e inseriscile in `seed.mailboxes`. Non usare indirizzi di clienti.
+6. **Validazione dell'accuratezza (livello 5).** Esegui l'agente su almeno 10 email reali di campagne passate e fai verificare i risultati a un collega sui client veri, annotando falsi positivi e difetti mancati. Ogni errore diventa un caso nel golden set (`NOME.html` + `NOME.expected.json`) e una correzione delle regole. L'obiettivo "zero rework" è raggiunto quando `bench` resta al 100 % e i controlli sulle email reali non producono più errori.
+7. **Presentazione e linee guida.** Fissa la presentazione agli allineamenti interni usando `PRESENTAZIONE_TEAM.pptx` e completa la slide dei risultati con i tuoi tempi. Carica su SharePoint le linee guida (`LINEE_GUIDA_UTILIZZO.docx`) e, se vuoi, un report di esempio.
 
 ## Traccia della presentazione (10 minuti)
 
 1. Il problema: verifica manuale su più provider, ripetitiva e soggetta a errori (1 min).
 2. La soluzione e il principio “regole per i fatti, AI per orchestrare e spiegare” (2 min).
-3. Demo: `python -m email_qa check esempi/aurora_newsletter_moderna.html` → report, anteprime Outlook desktop vs Apple Mail (3 min).
+3. Demo online: **Actions → Agente QA email (online) → Run workflow** con `aurora_newsletter_moderna.html` → riepilogo, report e anteprime Outlook desktop e Apple Mail a confronto (3 min).
 4. Demo: errore AMPscript (togli un `%%[ ENDIF ]%%` dalla newsletter di primavera) → l'agente lo segnala come gravità alta (1 min).
 5. Integrazione Marketing Cloud + Microsoft 365 e riuso come asset della practice (2 min).
 6. Risultati misurati, limiti, prossimi passi (1 min).

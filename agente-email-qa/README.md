@@ -3,6 +3,8 @@
 Agente AI che verifica **in pochi secondi e senza interventi manuali** se un'email di Marketing Cloud si vede bene nei principali provider di posta: Gmail, Outlook (desktop e web), Apple Mail, Yahoo. Funziona in locale oppure online su GitHub Actions, senza installare nulla.
 Realizza l'obiettivo **What 2 – Sviluppo di una soluzione basata su AI per l'automazione di un'attività progettuale** (stato dei livelli e punti ancora aperti in [`docs/OBIETTIVO_WHAT2.md`](docs/OBIETTIVO_WHAT2.md)).
 
+**Da dove partire:** la [guida completa](docs/GUIDA_COMPLETA.md) spiega passo passo l'uso online, la configurazione e cosa resta da fare per l'obiettivo.
+
 ## Il processo che automatizza
 
 Prima della consegna di una campagna, l'operatore: invia l'email di test a più caselle (Gmail, Outlook, Yahoo, iCloud…), la apre su desktop e mobile, confronta i layout, controlla link/immagini/AMPscript, annota i problemi e li scrive in un report. L'agente esegue tutte queste fasi con un solo comando.
@@ -30,12 +32,14 @@ Prima della consegna di una campagna, l'operatore: invia l'email di test a più 
 
 Il workflow [`.github/workflows/email-qa.yml`](../.github/workflows/email-qa.yml) esegue l'agente su un runner GitHub, che ha già Python e Chrome. Sul PC serve solo il browser.
 
-1. Repository → **Actions** → **Agente QA email (online)** → **Run workflow**. Il pulsante compare quando il workflow è sul branch principale.
-2. Compila i campi:
-   - **sorgente**: percorso di un HTML nel repository (caricabile da *Add file → Upload files*) oppure `mc:name:Nome asset`;
-   - **modalita**: `agent` oppure `check`;
-   - **link** e **sharepoint**: le opzioni da attivare.
-3. Dopo circa 30 secondi trovi l'esito per client e l'elenco dei problemi nel riepilogo del run. Il report HTML con gli screenshot è nell'artifact `report-qa-email`, conservato 7 giorni.
+1. Carica l'HTML nella cartella [`email-da-verificare/`](email-da-verificare/) con *Add file → Upload files*. Con Marketing Cloud collegato puoi saltare questo passo.
+2. Repository → **Actions** → **Agente QA email (online)** → **Run workflow**, poi compila i campi:
+   - **Email da verificare**: il nome del file oppure `mc:name:Nome asset` / `mc:ID`. Il file viene cercato in `email-da-verificare/`, poi in `esempi/` e infine come percorso nel repository; se non c'è, il run si ferma con l'elenco dei file disponibili.
+   - **modalità**: `agent` oppure `check`;
+   - **link** e **SharePoint**: le opzioni da attivare.
+3. Dopo circa un minuto apri il run:
+   - il riepilogo mostra esito per client, problemi, note e la sezione *Tempo risparmiato*, calcolata rispetto a `metrics/baseline_manuale.csv`;
+   - il report HTML con gli screenshot è nell'artifact `report-qa-email`, conservato 7 giorni.
 
 Configurazione in *Settings → Secrets and variables → Actions*:
 
@@ -124,9 +128,10 @@ email_qa/
   mc.py graph.py seed.py links.py                Marketing Cloud, Microsoft 365, caselle seed, link
   cli.py config.py                               interfaccia e configurazione
 esempi/        email di esempio Aurora Outdoor + golden/ (accuratezza) + report-esempio/
+email-da-verificare/  email da controllare con il workflow online (caricate dal browser)
 metrics/       runs.csv (tempi automatici) e baseline_manuale.csv (da compilare)
-docs/          linee guida per i colleghi, presentazione, stato dell'obiettivo
-tests/         70 test (pytest)
+docs/          guida completa, linee guida per i colleghi, presentazione, stato dell'obiettivo
+tests/         72 test (pytest)
 tools/         genera_documenti.py (docx e pptx)
 ```
 
