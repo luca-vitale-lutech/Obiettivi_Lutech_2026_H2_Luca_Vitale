@@ -1,0 +1,1 @@
+{"descrizione": "Head incompleto: mancano DOCTYPE, lang, charset, viewport e il titolo e' vuoto.", "regole_attese": ["Q-DOCTYPE", "Q-LANG", "Q-CHARSET", "Q-VIEWPORT", "Q-TITLE"]}

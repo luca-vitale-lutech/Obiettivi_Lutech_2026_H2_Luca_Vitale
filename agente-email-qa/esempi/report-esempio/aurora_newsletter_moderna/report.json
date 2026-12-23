@@ -1,0 +1,632 @@
+{
+ "name": "aurora_newsletter_moderna",
+ "source": "esempi/aurora_newsletter_moderna.html",
+ "mode": "deterministico",
+ "clients": [
+  "gmail",
+  "outlook_desktop",
+  "outlook_web",
+  "apple_mail",
+  "yahoo"
+ ],
+ "verdicts": {
+  "gmail": "KO",
+  "outlook_desktop": "KO",
+  "outlook_web": "KO",
+  "apple_mail": "ATTENZIONE",
+  "yahoo": "KO"
+ },
+ "verdicts_after_fix": {},
+ "summary": {
+  "alta": 5,
+  "media": 14,
+  "bassa": 6
+ },
+ "summary_after_fix": {},
+ "findings": [
+  {
+   "rule": "css-background-image",
+   "severity": "alta",
+   "title": "Immagine di sfondo CSS",
+   "detail": "non supportato su: Outlook desktop (Windows, motore Word); supporto parziale su: Yahoo Mail (web + app). Nota: Partial. Does not support multiple values. The comma between two values is removed.",
+   "fix": "Imposta sempre un colore di sfondo di riserva (bgcolor e background-color) con testo leggibile su di esso; per Outlook desktop usa VML (commento condizionale) oppure sposta l'immagine in un <img>.",
+   "kind": "compat",
+   "clients": {
+    "outlook_desktop": "n",
+    "yahoo": "a"
+   },
+   "client_severity": {
+    "outlook_desktop": "alta",
+    "yahoo": "media"
+   },
+   "count": 2,
+   "snippet": ".hero { background-image: url('https://image.example-aurora.com/lib/saldi/hero.jpg') }",
+   "source": "https://www.caniemail.com/features/css-background-image/",
+   "id": "css-background-image"
+  },
+  {
+   "rule": "css-display-flex",
+   "severity": "alta",
+   "title": "Flexbox (display:flex e proprieta' correlate)",
+   "detail": "non supportato su: Outlook desktop (Windows, motore Word); supporto parziale su: Gmail (web + app). Nota: Not supported with non Google accounts.",
+   "fix": "Usa un layout a tabelle annidate (<table role=\"presentation\">) con <td> affiancati; per lo stacking su mobile usa @media con display:block sui <td>.",
+   "kind": "compat",
+   "clients": {
+    "gmail": "a",
+    "outlook_desktop": "n"
+   },
+   "client_severity": {
+    "gmail": "media",
+    "outlook_desktop": "alta"
+   },
+   "count": 2,
+   "snippet": ".cards { display: flex }",
+   "source": "https://www.caniemail.com/features/css-display-flex/",
+   "id": "css-display-flex"
+  },
+  {
+   "rule": "css-position",
+   "severity": "alta",
+   "title": "position",
+   "detail": "non supportato su: Gmail (web + app), Outlook desktop (Windows, motore Word); supporto parziale su: Outlook.com / web, Apple Mail (macOS + iOS), Yahoo Mail (web + app). Nota: Partial. Supports `sticky` but not `relative`, `absolute` and `fixed`. Partial. Supports `relative`, `absolute` but not `sticky` and `fixed`.",
+   "fix": "Evita position/top/left: ricostruisci la sovrapposizione con tabelle o con un'immagine unica.",
+   "kind": "compat",
+   "clients": {
+    "gmail": "n",
+    "outlook_desktop": "n",
+    "outlook_web": "a",
+    "apple_mail": "a",
+    "yahoo": "a"
+   },
+   "client_severity": {
+    "gmail": "alta",
+    "outlook_desktop": "alta",
+    "outlook_web": "media",
+    "apple_mail": "media",
+    "yahoo": "media"
+   },
+   "count": 2,
+   "snippet": ".hero { position: relative }",
+   "source": "https://www.caniemail.com/features/css-position/",
+   "id": "css-position"
+  },
+  {
+   "rule": "css-variables",
+   "severity": "alta",
+   "title": "CSS Variables (Custom Properties)",
+   "detail": "non supportato su: Gmail (web + app), Outlook desktop (Windows, motore Word), Outlook.com / web, Yahoo Mail (web + app).",
+   "fix": "Sostituisci var(--x) con valori espliciti, magari generati in fase di build.",
+   "kind": "compat",
+   "clients": {
+    "gmail": "n",
+    "outlook_desktop": "n",
+    "outlook_web": "n",
+    "yahoo": "n"
+   },
+   "client_severity": {
+    "gmail": "alta",
+    "outlook_desktop": "alta",
+    "outlook_web": "alta",
+    "yahoo": "alta"
+   },
+   "count": 1,
+   "snippet": ".cta { background: var(--brand) }",
+   "source": "https://www.caniemail.com/features/css-variables/",
+   "id": "css-variables"
+  },
+  {
+   "rule": "html-link",
+   "severity": "alta",
+   "title": "Foglio di stile esterno (<link>)",
+   "detail": "non supportato su: Gmail (web + app), Outlook.com / web, Yahoo Mail (web + app).",
+   "fix": "Inlinea gli stili: i fogli di stile esterni non vengono caricati dai client.",
+   "kind": "compat",
+   "clients": {
+    "gmail": "n",
+    "outlook_web": "n",
+    "yahoo": "n"
+   },
+   "client_severity": {
+    "gmail": "alta",
+    "outlook_web": "alta",
+    "yahoo": "alta"
+   },
+   "count": 1,
+   "snippet": "<link href=\"https://fonts.example-aurora.com/aurora.css\" rel=\"stylesheet\"/>",
+   "source": "https://www.caniemail.com/features/html-link/",
+   "id": "html-link"
+  },
+  {
+   "rule": "Q-IMG-WIDTH",
+   "severity": "media",
+   "title": "Immagini senza attributo width",
+   "detail": "2 immagine/i senza width: Outlook desktop le ridimensiona in base ai DPI e puo' deformare il layout.",
+   "fix": "Aggiungi width (e height) in pixel come attributi HTML.",
+   "kind": "compat",
+   "clients": {
+    "outlook_desktop": "n"
+   },
+   "client_severity": {
+    "outlook_desktop": "media"
+   },
+   "count": 2,
+   "snippet": "<img alt=\"Giacca Cima\" src=\"https://image.example-aurora.com/lib/saldi/giacca.webp\"/>",
+   "source": "",
+   "id": "Q-IMG-WIDTH"
+  },
+  {
+   "rule": "css-aspect-ratio",
+   "severity": "media",
+   "title": "aspect-ratio",
+   "detail": "non supportato su: Gmail (web + app), Outlook desktop (Windows, motore Word), Outlook.com / web, Yahoo Mail (web + app).",
+   "fix": "Imposta width e height espliciti sull'immagine.",
+   "kind": "compat",
+   "clients": {
+    "gmail": "n",
+    "outlook_desktop": "n",
+    "outlook_web": "n",
+    "yahoo": "n"
+   },
+   "client_severity": {
+    "gmail": "media",
+    "outlook_desktop": "media",
+    "outlook_web": "media",
+    "yahoo": "media"
+   },
+   "count": 1,
+   "snippet": ".card img { aspect-ratio: 4/3 }",
+   "source": "https://www.caniemail.com/features/css-aspect-ratio/",
+   "id": "css-aspect-ratio"
+  },
+  {
+   "rule": "css-background-size",
+   "severity": "media",
+   "title": "background-size",
+   "detail": "non supportato su: Outlook desktop (Windows, motore Word).",
+   "fix": "Evita la funzionalita' o prevedi un'alternativa (vedi https://www.caniemail.com/features/css-background-size/).",
+   "kind": "compat",
+   "clients": {
+    "outlook_desktop": "n"
+   },
+   "client_severity": {
+    "outlook_desktop": "media"
+   },
+   "count": 1,
+   "snippet": ".hero { background-size: cover }",
+   "source": "https://www.caniemail.com/features/css-background-size/",
+   "id": "css-background-size"
+  },
+  {
+   "rule": "css-border-radius",
+   "severity": "media",
+   "title": "border-radius",
+   "detail": "non supportato su: Outlook desktop (Windows, motore Word); supporto parziale su: Yahoo Mail (web + app). Nota: Partial support. Shorthand for setting elliptical borders with the slash `/` notation is not supported e.g. `border-radius: 27% 73% 70% 30% / 30% 34% 66% 70%;`.",
+   "fix": "Degradazione accettabile (angoli quadrati); per bottoni usa VML o un'immagine se il design lo richiede.",
+   "kind": "compat",
+   "clients": {
+    "outlook_desktop": "n",
+    "yahoo": "a"
+   },
+   "client_severity": {
+    "outlook_desktop": "media",
+    "yahoo": "bassa"
+   },
+   "count": 2,
+   "snippet": ".card { border-radius: 12px }",
+   "source": "https://www.caniemail.com/features/css-border-radius/",
+   "id": "css-border-radius"
+  },
+  {
+   "rule": "css-box-shadow",
+   "severity": "media",
+   "title": "box-shadow",
+   "detail": "non supportato su: Gmail (web + app), Outlook desktop (Windows, motore Word), Yahoo Mail (web + app).",
+   "fix": "Degradazione accettabile; non affidarti all'ombra per la leggibilita'.",
+   "kind": "compat",
+   "clients": {
+    "gmail": "n",
+    "outlook_desktop": "n",
+    "yahoo": "n"
+   },
+   "client_severity": {
+    "gmail": "media",
+    "outlook_desktop": "media",
+    "yahoo": "media"
+   },
+   "count": 1,
+   "snippet": ".card { box-shadow: 0 4px 12px rgba(0,0,0,.15) }",
+   "source": "https://www.caniemail.com/features/css-box-shadow/",
+   "id": "css-box-shadow"
+  },
+  {
+   "rule": "css-gap",
+   "severity": "media",
+   "title": "gap, column-gap, row-gap",
+   "detail": "non supportato su: Outlook desktop (Windows, motore Word), Yahoo Mail (web + app); supporto parziale su: Gmail (web + app), Outlook.com / web. Nota: Partial. Supports column-gap for flexbox.",
+   "fix": "Sostituisci gap con padding sui <td>.",
+   "kind": "compat",
+   "clients": {
+    "gmail": "a",
+    "outlook_desktop": "n",
+    "outlook_web": "a",
+    "yahoo": "n"
+   },
+   "client_severity": {
+    "gmail": "bassa",
+    "outlook_desktop": "media",
+    "outlook_web": "bassa",
+    "yahoo": "media"
+   },
+   "count": 1,
+   "snippet": ".cards { gap: 16px }",
+   "source": "https://www.caniemail.com/features/css-gap/",
+   "id": "css-gap"
+  },
+  {
+   "rule": "css-min-height",
+   "severity": "media",
+   "title": "min-height property",
+   "detail": "non supportato su: Outlook desktop (Windows, motore Word).",
+   "fix": "Imposta height esplicita sul <td> invece di min-height.",
+   "kind": "compat",
+   "clients": {
+    "outlook_desktop": "n"
+   },
+   "client_severity": {
+    "outlook_desktop": "media"
+   },
+   "count": 1,
+   "snippet": ".hero { min-height: 320px }",
+   "source": "https://www.caniemail.com/features/css-min-height/",
+   "id": "css-min-height"
+  },
+  {
+   "rule": "css-object-fit",
+   "severity": "media",
+   "title": "object-fit",
+   "detail": "non supportato su: Outlook desktop (Windows, motore Word), Yahoo Mail (web + app); supporto parziale su: Gmail (web + app). Nota: Partial. Not supported with non Google accounts.",
+   "fix": "Dai all'immagine le dimensioni finali (width/height) invece di ritagliarla via CSS.",
+   "kind": "compat",
+   "clients": {
+    "gmail": "a",
+    "outlook_desktop": "n",
+    "yahoo": "n"
+   },
+   "client_severity": {
+    "gmail": "bassa",
+    "outlook_desktop": "media",
+    "yahoo": "media"
+   },
+   "count": 1,
+   "snippet": ".card img { object-fit: cover }",
+   "source": "https://www.caniemail.com/features/css-object-fit/",
+   "id": "css-object-fit"
+  },
+  {
+   "rule": "css-opacity",
+   "severity": "media",
+   "title": "opacity",
+   "detail": "non supportato su: Outlook desktop (Windows, motore Word).",
+   "fix": "Usa colori gia' schiariti invece di opacity.",
+   "kind": "compat",
+   "clients": {
+    "outlook_desktop": "n"
+   },
+   "client_severity": {
+    "outlook_desktop": "media"
+   },
+   "count": 1,
+   "snippet": ".cta:hover { opacity: .85 }",
+   "source": "https://www.caniemail.com/features/css-opacity/",
+   "id": "css-opacity"
+  },
+  {
+   "rule": "css-overflow",
+   "severity": "media",
+   "title": "overflow",
+   "detail": "non supportato su: Outlook desktop (Windows, motore Word).",
+   "fix": "Evita la funzionalita' o prevedi un'alternativa (vedi https://www.caniemail.com/features/css-overflow/).",
+   "kind": "compat",
+   "clients": {
+    "outlook_desktop": "n"
+   },
+   "client_severity": {
+    "outlook_desktop": "media"
+   },
+   "count": 1,
+   "snippet": ".card { overflow: hidden }",
+   "source": "https://www.caniemail.com/features/css-overflow/",
+   "id": "css-overflow"
+  },
+  {
+   "rule": "css-rgba",
+   "severity": "media",
+   "title": "rgba()",
+   "detail": "non supportato su: Outlook desktop (Windows, motore Word).",
+   "fix": "Usa colori esadecimali (#rrggbb).",
+   "kind": "compat",
+   "clients": {
+    "outlook_desktop": "n"
+   },
+   "client_severity": {
+    "outlook_desktop": "media"
+   },
+   "count": 2,
+   "snippet": ".hero h1 { text-shadow: 0 2px 6px rgba(0,0,0,.6) }",
+   "source": "https://www.caniemail.com/features/css-rgba/",
+   "id": "css-rgba"
+  },
+  {
+   "rule": "css-text-shadow",
+   "severity": "media",
+   "title": "text-shadow",
+   "detail": "non supportato su: Gmail (web + app), Outlook desktop (Windows, motore Word), Outlook.com / web.",
+   "fix": "Degradazione accettabile; non usare l'ombra per rendere leggibile il testo.",
+   "kind": "compat",
+   "clients": {
+    "gmail": "n",
+    "outlook_desktop": "n",
+    "outlook_web": "n"
+   },
+   "client_severity": {
+    "gmail": "media",
+    "outlook_desktop": "media",
+    "outlook_web": "media"
+   },
+   "count": 1,
+   "snippet": ".hero h1 { text-shadow: 0 2px 6px rgba(0,0,0,.6) }",
+   "source": "https://www.caniemail.com/features/css-text-shadow/",
+   "id": "css-text-shadow"
+  },
+  {
+   "rule": "css-unit-rem",
+   "severity": "media",
+   "title": "rem unit",
+   "detail": "non supportato su: Outlook desktop (Windows, motore Word), Yahoo Mail (web + app).",
+   "fix": "Usa px per dimensioni e font.",
+   "kind": "compat",
+   "clients": {
+    "outlook_desktop": "n",
+    "yahoo": "n"
+   },
+   "client_severity": {
+    "outlook_desktop": "media",
+    "yahoo": "media"
+   },
+   "count": 1,
+   "snippet": ".hero h1 { font-size: 2.4rem }",
+   "source": "https://www.caniemail.com/features/css-unit-rem/",
+   "id": "css-unit-rem"
+  },
+  {
+   "rule": "image-webp",
+   "severity": "media",
+   "title": "webP image format",
+   "detail": "non supportato su: Outlook desktop (Windows, motore Word); supporto parziale su: Gmail (web + app). Nota: Partial: Converts file to jpg.",
+   "fix": "Usa PNG o JPG.",
+   "kind": "compat",
+   "clients": {
+    "gmail": "a",
+    "outlook_desktop": "n"
+   },
+   "client_severity": {
+    "gmail": "bassa",
+    "outlook_desktop": "media"
+   },
+   "count": 2,
+   "snippet": "<img alt=\"Giacca Cima\" src=\"https://image.example-aurora.com/lib/saldi/giacca.webp\"/>",
+   "source": "https://www.caniemail.com/features/image-webp/",
+   "id": "image-webp"
+  },
+  {
+   "rule": "css-at-font-face",
+   "severity": "bassa",
+   "title": "@font-face",
+   "detail": "non supportato su: Gmail (web + app), Outlook.com / web, Yahoo Mail (web + app).",
+   "fix": "Indica sempre uno stack di font di riserva (Arial, Helvetica, sans-serif).",
+   "kind": "compat",
+   "clients": {
+    "gmail": "n",
+    "outlook_web": "n",
+    "yahoo": "n"
+   },
+   "client_severity": {
+    "gmail": "bassa",
+    "outlook_web": "bassa",
+    "yahoo": "bassa"
+   },
+   "count": 1,
+   "snippet": "@font-face",
+   "source": "https://www.caniemail.com/features/css-at-font-face/",
+   "id": "css-at-font-face"
+  },
+  {
+   "rule": "css-at-media",
+   "severity": "bassa",
+   "title": "Media query (@media)",
+   "detail": "non supportato su: Outlook desktop (Windows, motore Word).",
+   "fix": "Il layout deve restare leggibile anche senza media query (larghezza 600px, testo >= 14px).",
+   "kind": "compat",
+   "clients": {
+    "outlook_desktop": "n"
+   },
+   "client_severity": {
+    "outlook_desktop": "bassa"
+   },
+   "count": 2,
+   "snippet": "@media (prefers-color-scheme: dark)",
+   "source": "https://www.caniemail.com/features/css-at-media/",
+   "id": "css-at-media"
+  },
+  {
+   "rule": "css-at-media-prefers-color-scheme",
+   "severity": "bassa",
+   "title": "@media (prefers-color-scheme)",
+   "detail": "non supportato su: Gmail (web + app), Outlook desktop (Windows, motore Word), Yahoo Mail (web + app).",
+   "fix": "Prevedi colori che funzionino anche con l'inversione automatica del dark mode (logo con sfondo trasparente).",
+   "kind": "compat",
+   "clients": {
+    "gmail": "n",
+    "outlook_desktop": "n",
+    "yahoo": "n"
+   },
+   "client_severity": {
+    "gmail": "bassa",
+    "outlook_desktop": "bassa",
+    "yahoo": "bassa"
+   },
+   "count": 1,
+   "snippet": "@media (prefers-color-scheme: dark)",
+   "source": "https://www.caniemail.com/features/css-at-media-prefers-color-scheme/",
+   "id": "css-at-media-prefers-color-scheme"
+  },
+  {
+   "rule": "css-pseudo-class-hover",
+   "severity": "bassa",
+   "title": ":hover",
+   "detail": "non supportato su: Gmail (web + app), Outlook desktop (Windows, motore Word).",
+   "fix": "L'effetto hover e' solo accessorio: lo stato normale deve essere gia' chiaro.",
+   "kind": "compat",
+   "clients": {
+    "gmail": "n",
+    "outlook_desktop": "n"
+   },
+   "client_severity": {
+    "gmail": "bassa",
+    "outlook_desktop": "bassa"
+   },
+   "count": 1,
+   "snippet": ".cta:hover",
+   "source": "https://www.caniemail.com/features/css-pseudo-class-hover/",
+   "id": "css-pseudo-class-hover"
+  },
+  {
+   "rule": "css-transition",
+   "severity": "bassa",
+   "title": "transition",
+   "detail": "non supportato su: Gmail (web + app), Outlook desktop (Windows, motore Word), Outlook.com / web.",
+   "fix": "Evita la funzionalita' o prevedi un'alternativa (vedi https://www.caniemail.com/features/css-transition/).",
+   "kind": "compat",
+   "clients": {
+    "gmail": "n",
+    "outlook_desktop": "n",
+    "outlook_web": "n"
+   },
+   "client_severity": {
+    "gmail": "bassa",
+    "outlook_desktop": "bassa",
+    "outlook_web": "bassa"
+   },
+   "count": 1,
+   "snippet": ".cta { transition: opacity .2s }",
+   "source": "https://www.caniemail.com/features/css-transition/",
+   "id": "css-transition"
+  },
+  {
+   "rule": "html-style",
+   "severity": "bassa",
+   "title": "Blocco <style> nell'head",
+   "detail": "supporto parziale su: Gmail (web + app), Outlook desktop (Windows, motore Word). Nota: Partial. Not supported inside the `<body>`. Buggy. `<style>` elements need to be declared before their rules are used.",
+   "fix": "Inlinea gli stili essenziali sugli elementi (alcuni client scartano o limitano il <style>).",
+   "kind": "compat",
+   "clients": {
+    "gmail": "a",
+    "outlook_desktop": "a"
+   },
+   "client_severity": {
+    "gmail": "bassa",
+    "outlook_desktop": "bassa"
+   },
+   "count": 1,
+   "snippet": "<style> con 1090 caratteri",
+   "source": "https://www.caniemail.com/features/html-style/",
+   "id": "html-style"
+  }
+ ],
+ "remaining_after_fix": [],
+ "screens": [
+  {
+   "client": "gmail",
+   "viewport": "desktop",
+   "width": 800,
+   "dark": false,
+   "path": "esempi/report-esempio/aurora_newsletter_moderna/screens/gmail_desktop.jpg",
+   "height": 900
+  },
+  {
+   "client": "gmail",
+   "viewport": "mobile",
+   "width": 390,
+   "dark": false,
+   "path": "esempi/report-esempio/aurora_newsletter_moderna/screens/gmail_mobile.jpg",
+   "height": 962
+  },
+  {
+   "client": "outlook_desktop",
+   "viewport": "desktop",
+   "width": 800,
+   "dark": false,
+   "path": "esempi/report-esempio/aurora_newsletter_moderna/screens/outlook_desktop_desktop.jpg",
+   "height": 900
+  },
+  {
+   "client": "outlook_web",
+   "viewport": "desktop",
+   "width": 800,
+   "dark": false,
+   "path": "esempi/report-esempio/aurora_newsletter_moderna/screens/outlook_web_desktop.jpg",
+   "height": 900
+  },
+  {
+   "client": "apple_mail",
+   "viewport": "desktop",
+   "width": 800,
+   "dark": false,
+   "path": "esempi/report-esempio/aurora_newsletter_moderna/screens/apple_mail_desktop.jpg",
+   "height": 900
+  },
+  {
+   "client": "apple_mail",
+   "viewport": "mobile",
+   "width": 390,
+   "dark": false,
+   "path": "esempi/report-esempio/aurora_newsletter_moderna/screens/apple_mail_mobile.jpg",
+   "height": 1133
+  },
+  {
+   "client": "apple_mail",
+   "viewport": "desktop",
+   "width": 800,
+   "dark": true,
+   "path": "esempi/report-esempio/aurora_newsletter_moderna/screens/apple_mail_desktop_dark.jpg",
+   "height": 900
+  },
+  {
+   "client": "yahoo",
+   "viewport": "desktop",
+   "width": 800,
+   "dark": false,
+   "path": "esempi/report-esempio/aurora_newsletter_moderna/screens/yahoo_desktop.jpg",
+   "height": 900
+  },
+  {
+   "client": "yahoo",
+   "viewport": "mobile",
+   "width": 390,
+   "dark": false,
+   "path": "esempi/report-esempio/aurora_newsletter_moderna/screens/yahoo_mobile.jpg",
+   "height": 962
+  }
+ ],
+ "screens_fixed": [],
+ "seed": [],
+ "links": [],
+ "fix_log": [],
+ "ai": {},
+ "notes": [],
+ "timings": {
+  "analisi": 0.01,
+  "rendering": 2.76
+ },
+ "kb_generated": "2026-12-23"
+}

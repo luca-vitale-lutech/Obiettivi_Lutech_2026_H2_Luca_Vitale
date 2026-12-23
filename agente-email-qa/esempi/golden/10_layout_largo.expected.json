@@ -1,0 +1,1 @@
+{"descrizione": "Larghezza 700 px, tabella senza role=presentation, font senza alternativa generica.", "regole_attese": ["Q-WIDTH", "Q-TABLE-ROLE", "Q-FONT-FALLBACK"]}

@@ -1,0 +1,1 @@
+{"descrizione": "Dieci funzionalita' CSS moderne inserite di proposito: ognuna deve essere rilevata una sola volta.", "regole_attese": ["css-display-flex", "css-display-grid", "css-position", "css-border-radius", "css-box-shadow", "css-background-image", "css-gap", "css-object-fit", "css-unit-calc", "css-unit-rem"]}

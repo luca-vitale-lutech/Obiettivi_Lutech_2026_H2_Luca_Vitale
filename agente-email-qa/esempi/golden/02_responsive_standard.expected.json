@@ -1,0 +1,1 @@
+{"descrizione": "Layout a tabelle con <style> e media query: solo due avvisi informativi (Outlook desktop non supporta @media, <style> parziale su Gmail/Outlook).", "regole_attese": ["css-at-media", "html-style"]}

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AMPscript rotto</title>
+</head>
+<body style="margin:0;padding:0;">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;">
+  <tr><td style="font-family:Arial,sans-serif;font-size:16px;padding:16px;">
+%%[
+VAR @tier
+SET @tier = AttributeValue("Tier")
+IF @tier == "Gold" THEN
+]%%
+    <p>Accesso anticipato riservato ai clienti Gold.</p>
+%%[ ELSE ]%%
+    <p>Scopri le novit&agrave;.</p>
+%%[
+FOR @i = 1 TO 3 DO
+  /* il NEXT e' stato dimenticato */
+]%%
+    <p>Ciao %%=v(@nome)=%%</p>
+    <p>%%=Concat("Totale: ", "10")</p>
+  </td></tr>
+  <tr><td style="font-family:Arial,sans-serif;font-size:12px;padding:12px;"><a href="%%unsub_center_url%%">Annulla l'iscrizione</a> %%Member_Busname%% %%Member_Addr%%</td></tr>
+</table>
+</body>
+</html>

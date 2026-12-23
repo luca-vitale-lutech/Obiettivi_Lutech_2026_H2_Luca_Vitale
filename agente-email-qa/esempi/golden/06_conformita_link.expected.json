@@ -1,0 +1,1 @@
+{"descrizione": "Conformita' e link: manca la disiscrizione e l'indirizzo, link javascript:, segnaposto #, http e ancora interna.", "regole_attese": ["MC-UNSUB", "MC-ADDRESS", "Q-HREF-JS", "Q-HREF-VUOTO", "Q-HTTP-LINK", "html-anchor-links"]}

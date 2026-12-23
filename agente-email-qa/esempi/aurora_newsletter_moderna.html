@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurora Outdoor - Saldi di fine stagione</title>
+<link rel="stylesheet" href="https://fonts.example-aurora.com/aurora.css">
+<style type="text/css">
+  @font-face { font-family: 'AuroraSans'; src: url('https://fonts.example-aurora.com/aurora.woff2') format('woff2'); }
+  :root { --brand: #e8742a; }
+  body { margin: 0; font-family: 'AuroraSans', sans-serif; }
+  .hero { position: relative; background-image: url('https://image.example-aurora.com/lib/saldi/hero.jpg'); background-size: cover; min-height: 320px; color: #ffffff; }
+  .hero h1 { position: absolute; left: 24px; bottom: 24px; font-size: 2.4rem; margin: 0; text-shadow: 0 2px 6px rgba(0,0,0,.6); }
+  .cards { display: flex; gap: 16px; padding: 24px; }
+  .card { flex: 1; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,.15); overflow: hidden; }
+  .card img { width: 100%; object-fit: cover; aspect-ratio: 4/3; }
+  .cta { display: inline-block; background: var(--brand); color: #ffffff; border-radius: 24px; padding: 14px 32px; text-decoration: none; transition: opacity .2s; }
+  .cta:hover { opacity: .85; }
+  @media (prefers-color-scheme: dark) { body { background: #111111; color: #eeeeee; } }
+  @media only screen and (max-width: 600px) { .cards { display: block; } }
+</style>
+</head>
+<body>
+<div style="max-width: 600px; margin: 0 auto; background: #ffffff;">
+  <div class="hero"><h1>Saldi di fine stagione</h1></div>
+  <div class="cards">
+    <div class="card">
+      <img src="https://image.example-aurora.com/lib/saldi/giacca.webp" alt="Giacca Cima">
+      <p style="padding: 0 12px;">Giacca Cima -30%</p>
+    </div>
+    <div class="card">
+      <img src="https://image.example-aurora.com/lib/saldi/zaino.webp" alt="Zaino Sentiero">
+      <p style="padding: 0 12px;">Zaino Sentiero -25%</p>
+    </div>
+  </div>
+  <p style="text-align:center;padding-bottom:24px;"><a class="cta" href="https://www.example-aurora.com/saldi?utm_source=sfmc">Vai ai saldi</a></p>
+  <p style="font-size:12px;color:#666666;text-align:center;">Aurora Outdoor S.r.l.<br><a href="%%unsub_center_url%%">Annulla l'iscrizione</a> · %%Member_Addr%%, %%Member_City%%</p>
+</div>
+</body>
+</html>
