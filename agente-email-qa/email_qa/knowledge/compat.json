@@ -1,0 +1,3513 @@
+{
+ "source": "Can I email - https://www.caniemail.com (licenza MIT, repo hteumeuleu/caniemail)",
+ "generated": "2026-12-23",
+ "clients": {
+  "gmail": "Gmail (web + app)",
+  "outlook_desktop": "Outlook desktop (Windows, motore Word)",
+  "outlook_web": "Outlook.com / web",
+  "apple_mail": "Apple Mail (macOS + iOS)",
+  "yahoo": "Yahoo Mail (web + app)"
+ },
+ "features": {
+  "css-max-width": {
+   "title": "max-width",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-max-width/",
+   "last_test": "2019-08-02",
+   "support": {
+    "gmail": {
+     "v": "y",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "a",
+     "note": "Partial. Only works on `<table>` elements."
+    },
+    "outlook_web": {
+     "v": "y",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "y",
+     "note": ""
+    }
+   }
+  },
+  "css-min-width": {
+   "title": "min-width property",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-min-width/",
+   "last_test": "2021-11-29",
+   "support": {
+    "gmail": {
+     "v": "y",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "y",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "y",
+     "note": ""
+    }
+   }
+  },
+  "css-max-height": {
+   "title": "max-height property",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-max-height/",
+   "last_test": "2021-11-29",
+   "support": {
+    "gmail": {
+     "v": "y",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "y",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "y",
+     "note": ""
+    }
+   }
+  },
+  "css-min-height": {
+   "title": "min-height property",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-min-height/",
+   "last_test": "2021-11-29",
+   "support": {
+    "gmail": {
+     "v": "y",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "y",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "y",
+     "note": ""
+    }
+   }
+  },
+  "css-width": {
+   "title": "width property",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-width/",
+   "last_test": "2019-09-27",
+   "support": {
+    "gmail": {
+     "v": "y",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "a",
+     "note": "Partial. Not supported on `<body>`, `<span>`, `<div>`, `<p>` or `<img>` elements."
+    },
+    "outlook_web": {
+     "v": "y",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "y",
+     "note": ""
+    }
+   }
+  },
+  "css-height": {
+   "title": "height property",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-height/",
+   "last_test": "2019-09-27",
+   "support": {
+    "gmail": {
+     "v": "y",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "a",
+     "note": "Partial. Not supported on `<body>`, `<span>`, `<div>` or `<p>` elements."
+    },
+    "outlook_web": {
+     "v": "y",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "n",
+     "note": "Buggy. Replaces `height` by `min-height`."
+    }
+   }
+  },
+  "css-border-radius": {
+   "title": "border-radius",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-border-radius/",
+   "last_test": "2021-03-09",
+   "support": {
+    "gmail": {
+     "v": "y",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": "Round corners can be used in VML with the `RoundRect` element. See [buttons.cm](https://buttons.cm/) and [VML documentation](https://docs.microsoft.com/en-us/windows/win32/vml/msdn-online-vml-roundrect-element)."
+    },
+    "outlook_web": {
+     "v": "y",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "a",
+     "note": "Partial support. Shorthand for setting elliptical borders with the slash `/` notation is not supported e.g. `border-radius: 27% 73% 70% 30% / 30% 34% 66% 70%;`."
+    }
+   }
+  },
+  "css-box-shadow": {
+   "title": "box-shadow",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-box-shadow/",
+   "last_test": "2023-12-20",
+   "support": {
+    "gmail": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "y",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "n",
+     "note": ""
+    }
+   }
+  },
+  "css-text-shadow": {
+   "title": "text-shadow",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-text-shadow/",
+   "last_test": "2019-02-28",
+   "support": {
+    "gmail": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "n",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "y",
+     "note": ""
+    }
+   }
+  },
+  "css-position": {
+   "title": "position",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-position/",
+   "last_test": "2021-05-16",
+   "support": {
+    "gmail": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "a",
+     "note": "Partial. Supports `sticky` but not `relative`, `absolute` and `fixed`."
+    },
+    "apple_mail": {
+     "v": "a",
+     "note": "Partial. Supports `relative`, `absolute` but not `sticky` and `fixed`."
+    },
+    "yahoo": {
+     "v": "a",
+     "note": "Partial. Supports `relative` but not  `absolute`, `sticky` and `fixed`."
+    }
+   }
+  },
+  "css-float": {
+   "title": "float",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-float/",
+   "last_test": "2024-05-08",
+   "support": {
+    "gmail": {
+     "v": "a",
+     "note": "Partial. Logical property values `inline-start` and `inline-end` are not supported."
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": "Not supported. `table` and `img` elements can use an `align` attribute to get a similar effect."
+    },
+    "outlook_web": {
+     "v": "y",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "a",
+     "note": "Partial. Logical property values `inline-start` and `inline-end` are not supported."
+    }
+   }
+  },
+  "css-gap": {
+   "title": "gap, column-gap, row-gap",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-gap/",
+   "last_test": "2022-12-28",
+   "support": {
+    "gmail": {
+     "v": "a",
+     "note": "Partial. Supports column-gap for flexbox."
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "a",
+     "note": "Partial. Supports column-gap for flexbox."
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "n",
+     "note": ""
+    }
+   }
+  },
+  "css-object-fit": {
+   "title": "object-fit",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-object-fit/",
+   "last_test": "2021-07-15",
+   "support": {
+    "gmail": {
+     "v": "a",
+     "note": "Partial. Not supported with non Google accounts."
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "y",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "n",
+     "note": ""
+    }
+   }
+  },
+  "css-aspect-ratio": {
+   "title": "aspect-ratio",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-aspect-ratio/",
+   "last_test": "2023-12-19",
+   "support": {
+    "gmail": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "n",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "n",
+     "note": ""
+    }
+   }
+  },
+  "css-opacity": {
+   "title": "opacity",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-opacity/",
+   "last_test": "2019-02-28",
+   "support": {
+    "gmail": {
+     "v": "y",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "y",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "y",
+     "note": ""
+    }
+   }
+  },
+  "css-transform": {
+   "title": "transform",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-transform/",
+   "last_test": "2019-02-28",
+   "support": {
+    "gmail": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "n",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "n",
+     "note": ""
+    }
+   }
+  },
+  "css-transition": {
+   "title": "transition",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-transition/",
+   "last_test": "2024-03-29",
+   "support": {
+    "gmail": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "n",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "a",
+     "note": "Partial. Longhand properties are not supported."
+    }
+   }
+  },
+  "css-animation": {
+   "title": "animation",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-animation/",
+   "last_test": "2026-04-07",
+   "support": {
+    "gmail": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "n",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "n",
+     "note": ""
+    }
+   }
+  },
+  "css-filter": {
+   "title": "filter",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-filter/",
+   "last_test": "2024-01-03",
+   "support": {
+    "gmail": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "n",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "n",
+     "note": ""
+    }
+   }
+  },
+  "css-backdrop-filter": {
+   "title": "backdrop-filter",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-backdrop-filter/",
+   "last_test": "2024-01-17",
+   "support": {
+    "gmail": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "n",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": "Works with prefix `-webkit`"
+    },
+    "yahoo": {
+     "v": "n",
+     "note": ""
+    }
+   }
+  },
+  "css-background-image": {
+   "title": "background-image",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-background-image/",
+   "last_test": "2023-07-24",
+   "support": {
+    "gmail": {
+     "v": "y",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": "Background images can be used in VML. See [backgrounds.cm](https://backgrounds.cm/) and [VML documentation](https://docs.microsoft.com/en-us/windows/win32/vml/web-workshop---how-to-use-vml-on-web-pages-----fill--element)."
+    },
+    "outlook_web": {
+     "v": "y",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "a",
+     "note": "Partial. Does not support multiple values. The comma between two values is removed."
+    }
+   }
+  },
+  "css-background-size": {
+   "title": "background-size",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-background-size/",
+   "last_test": "2019-02-28",
+   "support": {
+    "gmail": {
+     "v": "a",
+     "note": "Partial. Not supported with non Google accounts. But it can be used in the `background` shorthand property instead."
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": "Background images size can be used in VML with the `size` attribute. See [VML documentation](https://docs.microsoft.com/en-us/windows/win32/vml/size-attribute--fill--vml)."
+    },
+    "outlook_web": {
+     "v": "y",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "y",
+     "note": "Partial. Does not support multiple values. The comma between two values is removed."
+    }
+   }
+  },
+  "css-background-position": {
+   "title": "background-position",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-background-position/",
+   "last_test": "2019-02-28",
+   "support": {
+    "gmail": {
+     "v": "y",
+     "note": "Partial. Does not support multiple values. The comma between two values is removed."
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": "Background images position can be used in VML with the `position` attribute. See [VML documentation](https://docs.microsoft.com/en-us/windows/win32/vml/position-attribute--fill--vml)."
+    },
+    "outlook_web": {
+     "v": "y",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "y",
+     "note": "Partial. Does not support multiple values. The comma between two values is removed."
+    }
+   }
+  },
+  "css-background-repeat": {
+   "title": "background-repeat",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-background-repeat/",
+   "last_test": "2019-02-28",
+   "support": {
+    "gmail": {
+     "v": "y",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": "Background images repetition can be used in VML with the `type=\"tile\"` or `type=\"frame\"` attribute. See [VML documentation](https://docs.microsoft.com/en-us/windows/win32/vml/type-attribute--fill--vml)."
+    },
+    "outlook_web": {
+     "v": "y",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "y",
+     "note": "Partial. Does not support multiple values. The comma between two values is removed."
+    }
+   }
+  },
+  "css-z-index": {
+   "title": "z-index",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-z-index/",
+   "last_test": "2021-05-16",
+   "support": {
+    "gmail": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "y",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "y",
+     "note": ""
+    }
+   }
+  },
+  "css-overflow": {
+   "title": "overflow",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-overflow/",
+   "last_test": "2025-05-27",
+   "support": {
+    "gmail": {
+     "v": "a",
+     "note": "Partial. `overflow-block` & `overflow-inline` not supported."
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "a",
+     "note": "Partial. `overflow-block` & `overflow-inline` not supported."
+    },
+    "apple_mail": {
+     "v": "a",
+     "note": "Partial. `overflow-block` & `overflow-inline` not supported."
+    },
+    "yahoo": {
+     "v": "a",
+     "note": "Partial. `overflow-block` & `overflow-inline` not supported."
+    }
+   }
+  },
+  "css-word-break": {
+   "title": "word-break",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-word-break/",
+   "last_test": "2022-02-15",
+   "support": {
+    "gmail": {
+     "v": "a",
+     "note": "Buggy. Supported but a `word-wrap:break-word` is applied, making it look like `break-all`."
+    },
+    "outlook_desktop": {
+     "v": "y",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "a",
+     "note": "Buggy. Supported but a `word-wrap:break-word` is applied, making it look like `break-all`."
+    },
+    "apple_mail": {
+     "v": "a",
+     "note": "Buggy. Supported but a `word-wrap:break-word` is applied, making it look like `break-all`."
+    },
+    "yahoo": {
+     "v": "n",
+     "note": ""
+    }
+   }
+  },
+  "css-letter-spacing": {
+   "title": "letter-spacing",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-letter-spacing/",
+   "last_test": "2020-01-19",
+   "support": {
+    "gmail": {
+     "v": "y",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "a",
+     "note": "Partial. Big negative values are rendered differently from CSS standards."
+    },
+    "outlook_web": {
+     "v": "y",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "y",
+     "note": ""
+    }
+   }
+  },
+  "css-line-height": {
+   "title": "line-height",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-line-height/",
+   "last_test": "2021-10-02",
+   "support": {
+    "gmail": {
+     "v": "y",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "a",
+     "note": "Buggy. `em` and `px` units behave weirdly. Use `mso-line-height-rule:exactly`."
+    },
+    "outlook_web": {
+     "v": "y",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "y",
+     "note": ""
+    }
+   }
+  },
+  "css-vertical-align": {
+   "title": "vertical-align",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-vertical-align/",
+   "last_test": "2020-12-21",
+   "support": {
+    "gmail": {
+     "v": "y",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "y",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "y",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "y",
+     "note": ""
+    }
+   }
+  },
+  "css-white-space": {
+   "title": "white-space",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-white-space/",
+   "last_test": "2019-02-28",
+   "support": {
+    "gmail": {
+     "v": "a",
+     "note": "Partial. Not supported with non Google accounts."
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "y",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "a",
+     "note": "Partial. `pre` value is not supported."
+    }
+   }
+  },
+  "css-box-sizing": {
+   "title": "box-sizing",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-box-sizing/",
+   "last_test": "2019-02-28",
+   "support": {
+    "gmail": {
+     "v": "y",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "y",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "n",
+     "note": ""
+    }
+   }
+  },
+  "css-clip-path": {
+   "title": "clip-path",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-clip-path/",
+   "last_test": "2021-03-09",
+   "support": {
+    "gmail": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "n",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "n",
+     "note": ""
+    }
+   }
+  },
+  "css-mix-blend-mode": {
+   "title": "mix-blend-mode",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-mix-blend-mode/",
+   "last_test": "2020-12-12",
+   "support": {
+    "gmail": {
+     "v": "a",
+     "note": "Partial. Not supported with non Google accounts."
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "y",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "n",
+     "note": ""
+    }
+   }
+  },
+  "css-grid-template": {
+   "title": "grid-template-* properties",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-grid-template/",
+   "last_test": "2023-01-09",
+   "support": {
+    "gmail": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "n",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "n",
+     "note": ""
+    }
+   }
+  },
+  "css-flex-direction": {
+   "title": "flex-direction:column",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-flex-direction/",
+   "last_test": "2023-01-17",
+   "support": {
+    "gmail": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "y",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "n",
+     "note": ""
+    }
+   }
+  },
+  "css-flex-wrap": {
+   "title": "flex-wrap: wrap",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-flex-wrap/",
+   "last_test": "2023-01-16",
+   "support": {
+    "gmail": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "y",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "n",
+     "note": ""
+    }
+   }
+  },
+  "css-justify-content": {
+   "title": "justify-content",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-justify-content/",
+   "last_test": "2021-03-09",
+   "support": {
+    "gmail": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "y",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "n",
+     "note": ""
+    }
+   }
+  },
+  "css-align-items": {
+   "title": "align-items",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-align-items/",
+   "last_test": "2023-12-19",
+   "support": {
+    "gmail": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "y",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "n",
+     "note": ""
+    }
+   }
+  },
+  "css-display-flex": {
+   "title": "display:flex",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-display-flex/",
+   "last_test": "2021-11-02",
+   "support": {
+    "gmail": {
+     "v": "a",
+     "note": "Not supported with non Google accounts."
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "y",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "y",
+     "note": "`display:inline-flex` is not supported."
+    }
+   }
+  },
+  "css-display-grid": {
+   "title": "display:grid",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-display-grid/",
+   "last_test": "2019-02-28",
+   "support": {
+    "gmail": {
+     "v": "a",
+     "note": "Not supported with non Google accounts."
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "y",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "y",
+     "note": ""
+    }
+   }
+  },
+  "css-display-none": {
+   "title": "display:none",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-display-none/",
+   "last_test": "2019-02-28",
+   "support": {
+    "gmail": {
+     "v": "y",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "a",
+     "note": "Partial. Does not inherit onto nested `<table>` elements."
+    },
+    "outlook_web": {
+     "v": "y",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "y",
+     "note": ""
+    }
+   }
+  },
+  "css-margin": {
+   "title": "margin",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-margin/",
+   "last_test": "2019-10-01",
+   "support": {
+    "gmail": {
+     "v": "a",
+     "note": "Partial. Negative values are not supported."
+    },
+    "outlook_desktop": {
+     "v": "a",
+     "note": "Partial. Negative values are not supported."
+    },
+    "outlook_web": {
+     "v": "a",
+     "note": "Partial. Negative values are not supported."
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "a",
+     "note": "Partial. Negative values are not supported."
+    }
+   }
+  },
+  "css-padding": {
+   "title": "padding",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-padding/",
+   "last_test": "2019-07-25",
+   "support": {
+    "gmail": {
+     "v": "y",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "a",
+     "note": "Partial. Only supported on table cells."
+    },
+    "outlook_web": {
+     "v": "y",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "y",
+     "note": ""
+    }
+   }
+  },
+  "css-border": {
+   "title": "border",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-border/",
+   "last_test": "2021-07-22",
+   "support": {
+    "gmail": {
+     "v": "y",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "a",
+     "note": "Partial. A border can not be bigger than 8px."
+    },
+    "outlook_web": {
+     "v": "y",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "y",
+     "note": ""
+    }
+   }
+  },
+  "css-text-transform": {
+   "title": "text-transform",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-text-transform/",
+   "last_test": "2021-09-19",
+   "support": {
+    "gmail": {
+     "v": "y",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "a",
+     "note": "Partial. `lowercase` value is not supported."
+    },
+    "outlook_web": {
+     "v": "y",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "y",
+     "note": ""
+    }
+   }
+  },
+  "css-text-decoration": {
+   "title": "text-decoration",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-text-decoration/",
+   "last_test": "2019-02-28",
+   "support": {
+    "gmail": {
+     "v": "a",
+     "note": "Partial. Not supported with non Google accounts."
+    },
+    "outlook_desktop": {
+     "v": "a",
+     "note": "Partial. Not supported with multiple values."
+    },
+    "outlook_web": {
+     "v": "y",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "y",
+     "note": ""
+    }
+   }
+  },
+  "css-variables": {
+   "title": "CSS Variables (Custom Properties)",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-variables/",
+   "last_test": "2020-02-25",
+   "support": {
+    "gmail": {
+     "v": "n",
+     "note": "Partial. The `var()` function is supported, but not the variable declaration."
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "n",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "n",
+     "note": ""
+    }
+   }
+  },
+  "css-unit-calc": {
+   "title": "CSS calc() function",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-unit-calc/",
+   "last_test": "2020-02-25",
+   "support": {
+    "gmail": {
+     "v": "a",
+     "note": "Partial. Not supported with non Google accounts."
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "n",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "n",
+     "note": ""
+    }
+   }
+  },
+  "css-unit-rem": {
+   "title": "rem unit",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-unit-rem/",
+   "last_test": "2020-02-25",
+   "support": {
+    "gmail": {
+     "v": "y",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "y",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "n",
+     "note": ""
+    }
+   }
+  },
+  "css-unit-vw": {
+   "title": "vw unit",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-unit-vw/",
+   "last_test": "2020-02-25",
+   "support": {
+    "gmail": {
+     "v": "y",
+     "note": "The HTML of the email message is embedded directly on the webmail (not in an <iframe>) and may not fill the full viewport's width. In this case, the vw values are relevant to the viewport (browser window) not the email message."
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "y",
+     "note": "The HTML of the email message is embedded directly on the webmail (not in an <iframe>) and may not fill the full viewport's width. In this case, the vw values are relevant to the viewport (browser window) not the email message."
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "y",
+     "note": "The HTML of the email message is embedded directly on the webmail (not in an <iframe>) and may not fill the full viewport's width. In this case, the vw values are relevant to the viewport (browser window) not the email message."
+    }
+   }
+  },
+  "css-unit-vh": {
+   "title": "vh unit",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-unit-vh/",
+   "last_test": "2023-10-01",
+   "support": {
+    "gmail": {
+     "v": "y",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "y",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "a",
+     "note": "Buggy. Value resolves to zero"
+    },
+    "yahoo": {
+     "v": "y",
+     "note": ""
+    }
+   }
+  },
+  "css-function-clamp": {
+   "title": "clamp()",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-function-clamp/",
+   "last_test": "2021-05-07",
+   "support": {
+    "gmail": {
+     "v": "a",
+     "note": "Partial. Not supported with non Google accounts."
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "n",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "n",
+     "note": ""
+    }
+   }
+  },
+  "css-function-min": {
+   "title": "min()",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-function-min/",
+   "last_test": "2021-05-07",
+   "support": {
+    "gmail": {
+     "v": "a",
+     "note": "Partial. Not supported with non Google accounts."
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "n",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "n",
+     "note": ""
+    }
+   }
+  },
+  "css-function-max": {
+   "title": "max()",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-function-max/",
+   "last_test": "2021-05-07",
+   "support": {
+    "gmail": {
+     "v": "a",
+     "note": "Partial. Not supported with non Google accounts."
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "n",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "n",
+     "note": ""
+    }
+   }
+  },
+  "css-rgba": {
+   "title": "rgba()",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-rgba/",
+   "last_test": "2021-05-14",
+   "support": {
+    "gmail": {
+     "v": "a",
+     "note": "Whitespace syntax is not supported (`rgb(0 128 0 / 1)`)."
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "y",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "a",
+     "note": "Whitespace syntax is not supported (`rgb(0 128 0 / 1)`)."
+    }
+   }
+  },
+  "css-linear-gradient": {
+   "title": "linear-gradient()",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-linear-gradient/",
+   "last_test": "2021-12-29",
+   "support": {
+    "gmail": {
+     "v": "a",
+     "note": "Buggy. Does not work inline in the `background-image` property. (See [email-bugs#135](https://github.com/hteumeuleu/email-bugs/issues/135))"
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": "Gradients can be created in VML using `type=\"gradient\"` on a `<v:fill>`. See [VML documentation](https://docs.microsoft.com/en-us/windows/win32/vml/web-workshop---how-to-use-vml-on-web-pages-----fill--element#gradient-fill)."
+    },
+    "outlook_web": {
+     "v": "n",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "n",
+     "note": ""
+    }
+   }
+  },
+  "css-radial-gradient": {
+   "title": "radial-gradient()",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-radial-gradient/",
+   "last_test": "2021-12-29",
+   "support": {
+    "gmail": {
+     "v": "a",
+     "note": "Buggy. Does not work inline in the `background-image` property. (See [email-bugs#135](https://github.com/hteumeuleu/email-bugs/issues/135))"
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": "Gradients can be created in VML using `type=\"gradientRadial\"` on a `<v:fill>`. See [VML documentation](https://docs.microsoft.com/en-us/windows/win32/vml/web-workshop---how-to-use-vml-on-web-pages-----fill--element#gradient-fill)."
+    },
+    "outlook_web": {
+     "v": "n",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "n",
+     "note": ""
+    }
+   }
+  },
+  "css-important": {
+   "title": "!important keyword",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-important/",
+   "last_test": "2021-11-30",
+   "support": {
+    "gmail": {
+     "v": "a",
+     "note": "Partial. Only supported in lowercase. (See [email-bugs#13](https://github.com/hteumeuleu/email-bugs/issues/13))"
+    },
+    "outlook_desktop": {
+     "v": "a",
+     "note": "Partial. Only supported with a space before."
+    },
+    "outlook_web": {
+     "v": "y",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "a",
+     "note": "Partial. Removed if there is no space before when used with a `background-image` property. (See [email-bugs#16](https://github.com/hteumeuleu/email-bugs/issues/16))"
+    }
+   }
+  },
+  "css-at-media": {
+   "title": "@media",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-at-media/",
+   "last_test": "2023-12-13",
+   "support": {
+    "gmail": {
+     "v": "a",
+     "note": "Partial. Does not support height based media queries."
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "a",
+     "note": "Partial. Does not support nested media queries."
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "a",
+     "note": "Partial. Only supports `screen`, `min-width`, `max-width`, `min-height` and `max-height` based media queries."
+    }
+   }
+  },
+  "css-at-font-face": {
+   "title": "@font-face",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-at-font-face/",
+   "last_test": "2023-12-19",
+   "support": {
+    "gmail": {
+     "v": "n",
+     "note": "Not supported. Roboto and Google Sans can be used, but only because they're embedded with the webmail's own styles."
+    },
+    "outlook_desktop": {
+     "v": "a",
+     "note": "Partial. The declaration is supported but distant fonts are ignored."
+    },
+    "outlook_web": {
+     "v": "n",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "n",
+     "note": ""
+    }
+   }
+  },
+  "css-at-import": {
+   "title": "@import",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-at-import/",
+   "last_test": "2019-02-28",
+   "support": {
+    "gmail": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "y",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "n",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "n",
+     "note": ""
+    }
+   }
+  },
+  "css-at-keyframes": {
+   "title": "@keyframes",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-at-keyframes/",
+   "last_test": "2021-05-25",
+   "support": {
+    "gmail": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "n",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "n",
+     "note": ""
+    }
+   }
+  },
+  "css-at-supports": {
+   "title": "@supports",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-at-supports/",
+   "last_test": "2020-05-25",
+   "support": {
+    "gmail": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "n",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "y",
+     "note": "Properties not supported by the client are replaced by `_filtered_a` inside the parenthesis."
+    }
+   }
+  },
+  "css-at-media-prefers-color-scheme": {
+   "title": "@media (prefers-color-scheme)",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-at-media-prefers-color-scheme/",
+   "last_test": "2023-03-08",
+   "support": {
+    "gmail": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "y",
+     "note": "Additional custom `data` attributes (`data-ogsc`, `data-ogac`, `data-ogsb`, `data-ogab`) are added when viewing an email in dark mode. See [this article](https://www.hteumeuleu.com/2021/emails-react-outlook-com-dark-mode/) for examples."
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "n",
+     "note": "Not supported. `@media (prefers-color-scheme:dark)` is transformed into `@media ()`"
+    }
+   }
+  },
+  "css-pseudo-class-hover": {
+   "title": ":hover",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-pseudo-class-hover/",
+   "last_test": "2019-10-23",
+   "support": {
+    "gmail": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "a",
+     "note": "Partial. Only supported on type selectors."
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "y",
+     "note": ""
+    }
+   }
+  },
+  "css-pseudo-class-nth-child": {
+   "title": ":nth-child",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-pseudo-class-nth-child/",
+   "last_test": "2019-10-19",
+   "support": {
+    "gmail": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "n",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "n",
+     "note": "Not supported. Removes the parenthesis part."
+    }
+   }
+  },
+  "css-pseudo-class-first-child": {
+   "title": ":first-child",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-pseudo-class-first-child/",
+   "last_test": "2019-10-16",
+   "support": {
+    "gmail": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "a",
+     "note": "Partial. Only supported on type selectors."
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "y",
+     "note": ""
+    }
+   }
+  },
+  "css-selector-attribute": {
+   "title": "Attribute selector",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-selector-attribute/",
+   "last_test": "2020-12-15",
+   "support": {
+    "gmail": {
+     "v": "a",
+     "note": "Partial. Only supports `[attr~=value]` syntax. Only `class` as an attribute name is known to be supported."
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "a",
+     "note": "Partial. Can not be used with a class selector (`.test[class]`). Must be used solo (`[class]`) or with an element selector (`td[class]`)."
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "a",
+     "note": "Partial. Only supports `[attr=value]` syntax."
+    }
+   }
+  },
+  "css-selector-class": {
+   "title": "Class selector",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-selector-class/",
+   "last_test": "2019-10-13",
+   "support": {
+    "gmail": {
+     "v": "a",
+     "note": "Partial. Not supported with non Google accounts."
+    },
+    "outlook_desktop": {
+     "v": "y",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "y",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "y",
+     "note": ""
+    }
+   }
+  },
+  "css-selector-id": {
+   "title": "ID selector",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-selector-id/",
+   "last_test": "2019-10-13",
+   "support": {
+    "gmail": {
+     "v": "a",
+     "note": "Partial. Not supported with non Google accounts."
+    },
+    "outlook_desktop": {
+     "v": "y",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "y",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "y",
+     "note": ""
+    }
+   }
+  },
+  "css-selector-universal": {
+   "title": "Universal selector *",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-selector-universal/",
+   "last_test": "2019-10-13",
+   "support": {
+    "gmail": {
+     "v": "a",
+     "note": "Partial. Not supported with non Google accounts."
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "y",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "y",
+     "note": ""
+    }
+   }
+  },
+  "css-selector-descendant": {
+   "title": "Descendant combinator",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-selector-descendant/",
+   "last_test": "2019-10-13",
+   "support": {
+    "gmail": {
+     "v": "a",
+     "note": "Partial. Not supported with non Google accounts."
+    },
+    "outlook_desktop": {
+     "v": "y",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "y",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "y",
+     "note": ""
+    }
+   }
+  },
+  "css-selector-child": {
+   "title": "Child combinator",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-selector-child/",
+   "last_test": "2019-10-13",
+   "support": {
+    "gmail": {
+     "v": "a",
+     "note": "Partial. Not supported with non Google accounts."
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "y",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "y",
+     "note": ""
+    }
+   }
+  },
+  "css-selector-adjacent-sibling": {
+   "title": "Adjacent sibling combinator",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-selector-adjacent-sibling/",
+   "last_test": "2020-03-11",
+   "support": {
+    "gmail": {
+     "v": "a",
+     "note": "Partial. Not supported with non Google accounts."
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "y",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "y",
+     "note": ""
+    }
+   }
+  },
+  "css-inset": {
+   "title": "inset",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-inset/",
+   "last_test": "2024-05-29",
+   "support": {
+    "gmail": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "n",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "n",
+     "note": ""
+    }
+   }
+  },
+  "css-left-right-top-bottom": {
+   "title": "left, right, top, bottom",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-left-right-top-bottom/",
+   "last_test": "2021-05-16",
+   "support": {
+    "gmail": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "y",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "n",
+     "note": ""
+    }
+   }
+  },
+  "css-border-image": {
+   "title": "border-image",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-border-image/",
+   "last_test": "2019-02-28",
+   "support": {
+    "gmail": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "n",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "n",
+     "note": ""
+    }
+   }
+  },
+  "css-modern-color": {
+   "title": "lch(), oklch(), lab(), oklab()",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-modern-color/",
+   "last_test": "2023-01-18",
+   "support": {
+    "gmail": {
+     "v": "n",
+     "note": "Using this syntax for an inline style will remove all inline styles applied to that element."
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "n",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "n",
+     "note": ""
+    }
+   }
+  },
+  "css-nesting": {
+   "title": "CSS Nesting",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-nesting/",
+   "last_test": "2023-08-31",
+   "support": {
+    "gmail": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "n",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "a",
+     "note": "Partial. `E { F {}}` doesn’t work, but `E { & F {}}` does. Full support was added in macOS 14.2."
+    },
+    "yahoo": {
+     "v": "n",
+     "note": "Not supported. The nested selectors are removed, making the nested properties apply to the parent selector."
+    }
+   }
+  },
+  "css-pseudo-element-before": {
+   "title": "::before",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-pseudo-element-before/",
+   "last_test": "2020-05-21",
+   "support": {
+    "gmail": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "a",
+     "note": "Partial. Only supported on type selectors."
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "n",
+     "note": ""
+    }
+   }
+  },
+  "css-pseudo-element-after": {
+   "title": "::after",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-pseudo-element-after/",
+   "last_test": "2020-05-21",
+   "support": {
+    "gmail": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "a",
+     "note": "Partial. Only supported on type selectors."
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "n",
+     "note": ""
+    }
+   }
+  },
+  "css-pseudo-class-not": {
+   "title": ":not",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-pseudo-class-not/",
+   "last_test": "2019-10-23",
+   "support": {
+    "gmail": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "n",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "n",
+     "note": ""
+    }
+   }
+  },
+  "css-pseudo-class-has": {
+   "title": ":has()",
+   "category": "css",
+   "url": "https://www.caniemail.com/features/css-pseudo-class-has/",
+   "last_test": "2022-03-15",
+   "support": {
+    "gmail": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "n",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "n",
+     "note": "Not supported. `:has(…)` is replaced by `:has`."
+    }
+   }
+  },
+  "html-style": {
+   "title": "<style> element",
+   "category": "html",
+   "url": "https://www.caniemail.com/features/html-style/",
+   "last_test": "2023-07-27",
+   "support": {
+    "gmail": {
+     "v": "a",
+     "note": "Partial. Not supported inside the `<body>`."
+    },
+    "outlook_desktop": {
+     "v": "a",
+     "note": "Buggy. `<style>` elements need to be declared before their rules are used."
+    },
+    "outlook_web": {
+     "v": "y",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "y",
+     "note": ""
+    }
+   }
+  },
+  "html-svg": {
+   "title": "Embedded <svg> image",
+   "category": "html",
+   "url": "https://www.caniemail.com/features/html-svg/",
+   "last_test": "2020-02-06",
+   "support": {
+    "gmail": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "n",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "a",
+     "note": "Buggy. Requires a background on the `<body>`. Can be any type of background, image or a color, can be set as attribute, inline style or in `<style>` block"
+    },
+    "yahoo": {
+     "v": "n",
+     "note": ""
+    }
+   }
+  },
+  "html-video": {
+   "title": "<video> element",
+   "category": "html",
+   "url": "https://www.caniemail.com/features/html-video/",
+   "last_test": "2019-09-16",
+   "support": {
+    "gmail": {
+     "v": "n",
+     "note": "`<video>`, `<source>` and `<track>` tags are replaced by `<u></u>` tags."
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "n",
+     "note": "The `<video>` element is supported, but the video can not play due to a strict Content Security Policy."
+    },
+    "apple_mail": {
+     "v": "a",
+     "note": "Partial support. Requires the `controls` attribute to play."
+    },
+    "yahoo": {
+     "v": "n",
+     "note": "`<video>`, `<source>` and `<track>` tags are stripped. The fallback content is shown instead."
+    }
+   }
+  },
+  "html-audio": {
+   "title": "<audio> element",
+   "category": "html",
+   "url": "https://www.caniemail.com/features/html-audio/",
+   "last_test": "2020-04-21",
+   "support": {
+    "gmail": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "n",
+     "note": "The `<audio>` element is supported, but the video can not play due to a strict Content Security Policy."
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "n",
+     "note": ""
+    }
+   }
+  },
+  "html-picture": {
+   "title": "<picture> element",
+   "category": "html",
+   "url": "https://www.caniemail.com/features/html-picture/",
+   "last_test": "2024-04-15",
+   "support": {
+    "gmail": {
+     "v": "n",
+     "note": "`<picture>` and `<source>` tags are replaced by `<u></u>` tags."
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "n",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "a",
+     "note": "`<picture>` tag is stripped in some cases (like having too few content or no background-color)."
+    },
+    "yahoo": {
+     "v": "n",
+     "note": ""
+    }
+   }
+  },
+  "html-form": {
+   "title": "<form> element",
+   "category": "html",
+   "url": "https://www.caniemail.com/features/html-form/",
+   "last_test": "2019-09-10",
+   "support": {
+    "gmail": {
+     "v": "a",
+     "note": "Does not submit in iOS with non Google accounts."
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "a",
+     "note": "Not supported. The `<form>` is there but values are not submitted."
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "n",
+     "note": ""
+    }
+   }
+  },
+  "html-input-text": {
+   "title": "<input type=\"text\"> element",
+   "category": "html",
+   "url": "https://www.caniemail.com/features/html-input-text/",
+   "last_test": "2019-09-10",
+   "support": {
+    "gmail": {
+     "v": "y",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "y",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "n",
+     "note": "Buggy. A number of Android clients will not show the keyboard when the input is clicked. Copy and pasting text works."
+    }
+   }
+  },
+  "html-input-checkbox": {
+   "title": "<input type=\"checkbox\"> element",
+   "category": "html",
+   "url": "https://www.caniemail.com/features/html-input-checkbox/",
+   "last_test": "2019-09-10",
+   "support": {
+    "gmail": {
+     "v": "y",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "y",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "y",
+     "note": ""
+    }
+   }
+  },
+  "html-input-radio": {
+   "title": "<input type=\"radio\"> element",
+   "category": "html",
+   "url": "https://www.caniemail.com/features/html-input-radio/",
+   "last_test": "2019-09-10",
+   "support": {
+    "gmail": {
+     "v": "y",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "y",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "y",
+     "note": ""
+    }
+   }
+  },
+  "html-button-submit": {
+   "title": "<button type=\"submit\"> element",
+   "category": "html",
+   "url": "https://www.caniemail.com/features/html-button-submit/",
+   "last_test": "2019-09-10",
+   "support": {
+    "gmail": {
+     "v": "a",
+     "note": "Partial. Not supported with non Google accounts."
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "n",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "n",
+     "note": ""
+    }
+   }
+  },
+  "html-select": {
+   "title": "<select> element",
+   "category": "html",
+   "url": "https://www.caniemail.com/features/html-select/",
+   "last_test": "2019-09-10",
+   "support": {
+    "gmail": {
+     "v": "a",
+     "note": "Buggy. Works if the email is shorter than the viewport. Otherwise the screen goes blank when the `<select>` is in focus."
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "y",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "a",
+     "note": "Buggy. Works if the email is shorter than the viewport. Otherwise the screen goes blank when the `<select>` is in focus."
+    },
+    "yahoo": {
+     "v": "n",
+     "note": ""
+    }
+   }
+  },
+  "html-textarea": {
+   "title": "<textarea> element",
+   "category": "html",
+   "url": "https://www.caniemail.com/features/html-textarea/",
+   "last_test": "2019-09-10",
+   "support": {
+    "gmail": {
+     "v": "y",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "y",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "n",
+     "note": "Buggy. A number of android clients will not show the keyboard when the input is clicked.  Copy and pasting text works."
+    }
+   }
+  },
+  "html-dialog": {
+   "title": "<dialog> element",
+   "category": "html",
+   "url": "https://www.caniemail.com/features/html-dialog/",
+   "last_test": "2019-02-28",
+   "support": {
+    "gmail": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "n",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "n",
+     "note": ""
+    }
+   }
+  },
+  "html-object": {
+   "title": "<object> element",
+   "category": "html",
+   "url": "https://www.caniemail.com/features/html-object/",
+   "last_test": "2021-02-20",
+   "support": {
+    "gmail": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "n",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "a",
+     "note": "Partial support. Does not support Videos resources."
+    },
+    "yahoo": {
+     "v": "n",
+     "note": ""
+    }
+   }
+  },
+  "html-link": {
+   "title": "<link> element",
+   "category": "html",
+   "url": "https://www.caniemail.com/features/html-link/",
+   "last_test": "2023-12-21",
+   "support": {
+    "gmail": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "y",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "n",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "n",
+     "note": ""
+    }
+   }
+  },
+  "html-base": {
+   "title": "<base>",
+   "category": "html",
+   "url": "https://www.caniemail.com/features/html-base/",
+   "last_test": "2021-12-01",
+   "support": {
+    "gmail": {
+     "v": "a",
+     "note": "Buggy. The element is removed but URLs are turned into links with `href` attribute."
+    },
+    "outlook_desktop": {
+     "v": "y",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "a",
+     "note": "Buggy. The element is removed but URLs are turned into links with `href` attribute."
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "a",
+     "note": "Buggy. The element is removed but URLs are turned into links with `href` attribute."
+    }
+   }
+  },
+  "html-background": {
+   "title": "background attribute",
+   "category": "html",
+   "url": "https://www.caniemail.com/features/html-background/",
+   "last_test": "2019-02-28",
+   "support": {
+    "gmail": {
+     "v": "a",
+     "note": "Partial. Not supported with non Google accounts."
+    },
+    "outlook_desktop": {
+     "v": "a",
+     "note": "Partial. Only supported on the `<body>` element."
+    },
+    "outlook_web": {
+     "v": "y",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "y",
+     "note": ""
+    }
+   }
+  },
+  "html-srcset": {
+   "title": "srcset and sizes attributes",
+   "category": "html",
+   "url": "https://www.caniemail.com/features/html-srcset/",
+   "last_test": "2019-05-29",
+   "support": {
+    "gmail": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "n",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "n",
+     "note": ""
+    }
+   }
+  },
+  "html-loading-attribute": {
+   "title": "loading attribute",
+   "category": "html",
+   "url": "https://www.caniemail.com/features/html-loading-attribute/",
+   "last_test": "2021-10-27",
+   "support": {
+    "gmail": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "n",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": "The `loading` attribute is supported, but not confirmed whether it works according to spec."
+    },
+    "yahoo": {
+     "v": "n",
+     "note": ""
+    }
+   }
+  },
+  "html-role": {
+   "title": "role attribute",
+   "category": "html",
+   "url": "https://www.caniemail.com/features/html-role/",
+   "last_test": "2020-02-04",
+   "support": {
+    "gmail": {
+     "v": "y",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "y",
+     "note": "Not live tested, only looked at processed code on Litmus."
+    },
+    "outlook_web": {
+     "v": "y",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "a",
+     "note": "Partial. Only works on the `<table>` tag."
+    }
+   }
+  },
+  "html-image-maps": {
+   "title": "Image maps",
+   "category": "html",
+   "url": "https://www.caniemail.com/features/html-image-maps/",
+   "last_test": "2021-09-29",
+   "support": {
+    "gmail": {
+     "v": "y",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "y",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "y",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "n",
+     "note": ""
+    }
+   }
+  },
+  "html-target": {
+   "title": "target attribute",
+   "category": "html",
+   "url": "https://www.caniemail.com/features/html-target/",
+   "last_test": "2021-12-28",
+   "support": {
+    "gmail": {
+     "v": "n",
+     "note": "Not supported. `target=\"_blank\"` is forced on all links."
+    },
+    "outlook_desktop": {
+     "v": "a",
+     "note": "The attribute is supported but links always open in a new window anyway."
+    },
+    "outlook_web": {
+     "v": "n",
+     "note": "Not supported. `target=\"_blank\"` is forced on all links."
+    },
+    "apple_mail": {
+     "v": "a",
+     "note": "The attribute is supported but links always open in a new window anyway."
+    },
+    "yahoo": {
+     "v": "n",
+     "note": "Not supported. `target=\"_blank\"` is forced on all links."
+    }
+   }
+  },
+  "html-lang": {
+   "title": "lang attribute",
+   "category": "html",
+   "url": "https://www.caniemail.com/features/html-lang/",
+   "last_test": "2020-10-25",
+   "support": {
+    "gmail": {
+     "v": "y",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "y",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "y",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "a",
+     "note": "Not supported on `<td>` elements."
+    }
+   }
+  },
+  "html-anchor-links": {
+   "title": "Local anchors",
+   "category": "html",
+   "url": "https://www.caniemail.com/features/html-anchor-links/",
+   "last_test": "2019-08-08",
+   "support": {
+    "gmail": {
+     "v": "n",
+     "note": "Buggy. Clicking an anchor link does nothing."
+    },
+    "outlook_desktop": {
+     "v": "y",
+     "note": "Partial. Works when targeting an empty anchor with the corresponding `name` attribute, but not with `id` attributes."
+    },
+    "outlook_web": {
+     "v": "y",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": "Buggy. Targeted content is partially hidden by the application UI on top."
+    },
+    "yahoo": {
+     "v": "n",
+     "note": "Buggy. Opens a new in-app browser window on yahoo.com with the anchor appended to the URL."
+    }
+   }
+  },
+  "html-mailto-links": {
+   "title": "mailto: links",
+   "category": "html",
+   "url": "https://www.caniemail.com/features/html-mailto-links/",
+   "last_test": "2021-05-20",
+   "support": {
+    "gmail": {
+     "v": "y",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "y",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "y",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "a",
+     "note": "Partial. `bcc` is not supported."
+    }
+   }
+  },
+  "html-aria-label": {
+   "title": "aria-label attribute",
+   "category": "html",
+   "url": "https://www.caniemail.com/features/html-aria-label/",
+   "last_test": "2019-02-28",
+   "support": {
+    "gmail": {
+     "v": "y",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "y",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "y",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "n",
+     "note": ""
+    }
+   }
+  },
+  "html-popover": {
+   "title": "popover attribute",
+   "category": "html",
+   "url": "https://www.caniemail.com/features/html-popover/",
+   "last_test": "2026-07-13",
+   "support": {
+    "gmail": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "n",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "n",
+     "note": ""
+    }
+   }
+  },
+  "html-meter": {
+   "title": "<meter> element",
+   "category": "html",
+   "url": "https://www.caniemail.com/features/html-meter/",
+   "last_test": "2019-02-28",
+   "support": {
+    "gmail": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "y",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "n",
+     "note": ""
+    }
+   }
+  },
+  "html-progress": {
+   "title": "<progress> element",
+   "category": "html",
+   "url": "https://www.caniemail.com/features/html-progress/",
+   "last_test": "2019-02-28",
+   "support": {
+    "gmail": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "n",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "n",
+     "note": ""
+    }
+   }
+  },
+  "html-marquee": {
+   "title": "<marquee> element",
+   "category": "html",
+   "url": "https://www.caniemail.com/features/html-marquee/",
+   "last_test": "2020-04-21",
+   "support": {
+    "gmail": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "a",
+     "note": "The `<marquee>` element is supported but not the `behavior` or `direction` attributes."
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "a",
+     "note": "The `<marquee>` element is supported but the animation doesn't play in Internet Explorer or Firefox."
+    }
+   }
+  },
+  "html-hidden": {
+   "title": "hidden attribute",
+   "category": "html",
+   "url": "https://www.caniemail.com/features/html-hidden/",
+   "last_test": "2024-01-26",
+   "support": {
+    "gmail": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "n",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "n",
+     "note": ""
+    }
+   }
+  },
+  "html-semantics": {
+   "title": "HTML5 semantics",
+   "category": "html",
+   "url": "https://www.caniemail.com/features/html-semantics/",
+   "last_test": "2019-07-29",
+   "support": {
+    "gmail": {
+     "v": "a",
+     "note": "Partial. `<details>`, `<main>`, `<nav>` and `<summary>` are not supported. Opening and closing tags are replaced by `<u></u>`."
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "a",
+     "note": "Partial. Only `<time>` is supported."
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "n",
+     "note": "Unsupported opening and closing tags are stripped."
+    }
+   }
+  },
+  "html-meta-color-scheme": {
+   "title": "color-scheme meta tag",
+   "category": "html",
+   "url": "https://www.caniemail.com/features/html-meta-color-scheme/",
+   "last_test": "2026-09-16",
+   "support": {
+    "gmail": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "n",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "n",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "n",
+     "note": ""
+    }
+   }
+  },
+  "image-webp": {
+   "title": "webP image format",
+   "category": "image",
+   "url": "https://www.caniemail.com/features/image-webp/",
+   "last_test": "2021-02-06",
+   "support": {
+    "gmail": {
+     "v": "a",
+     "note": "Partial: Converts file to jpg."
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "y",
+     "note": "Partial. Webmail rendering depends on browser support."
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "y",
+     "note": "Partial. Webmail rendering depends on browser support."
+    }
+   }
+  },
+  "image-svg": {
+   "title": "SVG image format",
+   "category": "image",
+   "url": "https://www.caniemail.com/features/image-svg/",
+   "last_test": "2026-09-16",
+   "support": {
+    "gmail": {
+     "v": "a",
+     "note": "Partially supported. The image is rendered but rasterized in PNG."
+    },
+    "outlook_desktop": {
+     "v": "y",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "y",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "y",
+     "note": ""
+    }
+   }
+  },
+  "image-avif": {
+   "title": "AVIF image format",
+   "category": "image",
+   "url": "https://www.caniemail.com/features/image-avif/",
+   "last_test": "2023-01-14",
+   "support": {
+    "gmail": {
+     "v": "a",
+     "note": "Converts still AVIF into a jpg and animated AVIF into a gif."
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "y",
+     "note": "Support depends on browser and operating system support."
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "y",
+     "note": "Support depends on browser and operating system support."
+    }
+   }
+  },
+  "image-apng": {
+   "title": "Animated PNG image format",
+   "category": "image",
+   "url": "https://www.caniemail.com/features/image-apng/",
+   "last_test": "2020-02-06",
+   "support": {
+    "gmail": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "y",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "y",
+     "note": ""
+    }
+   }
+  },
+  "image-base64": {
+   "title": "Base 64 image format",
+   "category": "image",
+   "url": "https://www.caniemail.com/features/image-base64/",
+   "last_test": "2020-02-06",
+   "support": {
+    "gmail": {
+     "v": "n",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "a",
+     "note": "Partial: Does not render Base 64 gif format."
+    },
+    "outlook_web": {
+     "v": "y",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "y",
+     "note": ""
+    }
+   }
+  },
+  "image-gif": {
+   "title": "GIF image format",
+   "category": "image",
+   "url": "https://www.caniemail.com/features/image-gif/",
+   "last_test": "2020-02-06",
+   "support": {
+    "gmail": {
+     "v": "y",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "a",
+     "note": "Partial: Does not support animated gif images."
+    },
+    "outlook_web": {
+     "v": "y",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "y",
+     "note": ""
+    }
+   }
+  },
+  "image-png": {
+   "title": "PNG image format",
+   "category": "image",
+   "url": "https://www.caniemail.com/features/image-png/",
+   "last_test": "2020-02-06",
+   "support": {
+    "gmail": {
+     "v": "y",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "y",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "y",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "y",
+     "note": ""
+    }
+   }
+  },
+  "image-jpg": {
+   "title": "JPG image format",
+   "category": "image",
+   "url": "https://www.caniemail.com/features/image-jpg/",
+   "last_test": "2020-02-06",
+   "support": {
+    "gmail": {
+     "v": "y",
+     "note": ""
+    },
+    "outlook_desktop": {
+     "v": "y",
+     "note": ""
+    },
+    "outlook_web": {
+     "v": "y",
+     "note": ""
+    },
+    "apple_mail": {
+     "v": "y",
+     "note": ""
+    },
+    "yahoo": {
+     "v": "y",
+     "note": ""
+    }
+   }
+  }
+ }
+}

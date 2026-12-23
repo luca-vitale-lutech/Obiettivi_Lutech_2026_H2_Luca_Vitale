@@ -1,0 +1,1 @@
+{"descrizione": "Miglioramenti progressivi (font web con fallback, hover, transizione, dark mode, media query): solo avvisi di gravita' bassa.", "regole_attese": ["html-style", "css-at-font-face", "css-at-media", "css-at-media-prefers-color-scheme", "css-pseudo-class-hover", "css-transition"]}

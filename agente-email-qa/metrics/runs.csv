@@ -1,0 +1,10 @@
+timestamp,email,modalita,invio_reale,secondi_totali,secondi_analisi,secondi_rendering,secondi_link,secondi_seed,secondi_ai,secondi_report,alta,media,bassa
+2026-12-23T11:36:11,template_base,deterministico,NO,2.2,0.0,2.2,0.0,0.0,0.0,0.0,0,0,1
+2026-12-23T11:36:14,aurora_newsletter_primavera,deterministico,NO,2.4,0.0,2.4,0.0,0.0,0.0,0.0,0,0,2
+2026-12-23T11:36:16,aurora_newsletter_moderna,deterministico,NO,2.5,0.0,2.5,0.0,0.0,0.0,0.0,5,14,6
+2026-12-23T11:36:19,template_base,deterministico,NO,2.1,0.0,2.1,0.0,0.0,0.0,0.0,0,0,1
+2026-12-23T11:36:21,aurora_newsletter_primavera,deterministico,NO,2.5,0.0,2.5,0.0,0.0,0.0,0.0,0,0,2
+2026-12-23T11:36:24,aurora_newsletter_moderna,deterministico,NO,2.5,0.0,2.5,0.0,0.0,0.0,0.0,5,14,6
+2026-12-23T11:36:27,template_base,deterministico,NO,2.2,0.0,2.2,0.0,0.0,0.0,0.0,0,0,1
+2026-12-23T11:36:29,aurora_newsletter_primavera,deterministico,NO,2.5,0.0,2.5,0.0,0.0,0.0,0.0,0,0,2
+2026-12-23T11:36:32,aurora_newsletter_moderna,deterministico,NO,2.6,0.0,2.6,0.0,0.0,0.0,0.0,5,14,6

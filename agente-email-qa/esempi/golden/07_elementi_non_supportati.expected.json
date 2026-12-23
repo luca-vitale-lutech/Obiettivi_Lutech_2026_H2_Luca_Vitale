@@ -1,0 +1,1 @@
+{"descrizione": "Elementi HTML non adatti alle email: SVG, video, form con campo di testo e pulsante, picture con srcset, foglio di stile esterno.", "regole_attese": ["html-svg", "html-video", "html-form", "html-input-text", "html-button-submit", "html-picture", "html-srcset", "html-link"]}

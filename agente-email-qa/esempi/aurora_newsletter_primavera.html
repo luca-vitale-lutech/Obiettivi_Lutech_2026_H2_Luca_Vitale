@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurora Outdoor - Collezione Primavera</title>
+<style type="text/css">
+  @media only screen and (max-width: 620px) {
+    .col { display: block !important; width: 100% !important; }
+    .hero-img { width: 100% !important; height: auto !important; }
+  }
+</style>
+</head>
+<body style="margin:0;padding:0;background-color:#f2f4f5;">
+<!-- Newsletter Aurora Outdoor - Collezione Primavera (caso d'uso reale basato su ES_Template_Base). -->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f2f4f5;">
+  <tr>
+    <td align="center" style="padding:16px 8px;">
+      <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background-color:#ffffff;">
+
+        <tr>
+          <td style="background-color:#1f3a4d;padding:20px 24px;font-family:Arial,Helvetica,sans-serif;font-size:22px;font-weight:bold;letter-spacing:2px;color:#ffffff;">
+            AURORA OUTDOOR
+          </td>
+        </tr>
+
+        <tr>
+          <td style="padding:0;">
+            <img class="hero-img" src="https://image.example-aurora.com/lib/primavera/hero-primavera.jpg" width="600" height="300" alt="Collezione Primavera Aurora Outdoor: giacche leggere e zaini per le prime uscite" style="display:block;width:100%;height:auto;border:0;">
+          </td>
+        </tr>
+
+        <tr>
+          <td style="padding:24px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;color:#333333;">
+%%[
+VAR @nome, @saluto, @tier
+SET @nome = AttributeValue("FirstName")
+IF Empty(@nome) THEN
+  SET @saluto = "Ciao,"
+ELSE
+  SET @saluto = Concat("Ciao ", ProperCase(@nome), ",")
+ENDIF
+SET @tier = AttributeValue("Tier")
+]%%
+            <p style="margin:0 0 16px 0;font-size:18px;font-weight:bold;">%%=v(@saluto)=%%</p>
+%%[ IF @tier == "Gold" THEN ]%%
+            <p style="margin:0 0 16px 0;">Accesso anticipato riservato ai clienti Gold.</p>
+%%[ ELSE ]%%
+            <p style="margin:0 0 16px 0;">Scopri le novit&agrave; della collezione.</p>
+%%[ ENDIF ]%%
+            <p style="margin:0 0 24px 0;">Dal 1&deg; marzo nei negozi e online la nuova collezione Primavera: materiali leggeri, tessuti riciclati e colori pensati per le prime escursioni della stagione.</p>
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:0 auto 24px auto;">
+              <tr>
+                <td align="center" bgcolor="#e8742a" style="background-color:#e8742a;padding:12px 28px;">
+                  <a href="https://www.example-aurora.com/primavera?utm_source=sfmc&amp;utm_medium=email&amp;utm_campaign=primavera" style="font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:bold;color:#ffffff;text-decoration:none;display:inline-block;">Scopri la collezione</a>
+                </td>
+              </tr>
+            </table>
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td class="col" width="50%" valign="top" style="padding:0 8px 0 0;">
+                  <img src="https://image.example-aurora.com/lib/primavera/giacca.jpg" width="264" height="200" alt="Giacca antivento Cima" style="display:block;width:100%;height:auto;border:0;">
+                  <p style="margin:8px 0 0 0;font-size:14px;line-height:20px;"><strong>Giacca Cima</strong><br>Antivento, 290 g</p>
+                </td>
+                <td class="col" width="50%" valign="top" style="padding:0 0 0 8px;">
+                  <img src="https://image.example-aurora.com/lib/primavera/zaino.jpg" width="264" height="200" alt="Zaino Sentiero 22 litri" style="display:block;width:100%;height:auto;border:0;">
+                  <p style="margin:8px 0 0 0;font-size:14px;line-height:20px;"><strong>Zaino Sentiero 22L</strong><br>Schienale traspirante</p>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <tr>
+          <td style="background-color:#f2f4f5;padding:16px 24px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:18px;color:#666666;">
+            <p style="margin:0 0 8px 0;">Ricevi questa email perch&eacute; sei cliente di Aurora Outdoor.</p>
+            <p style="margin:0 0 8px 0;">
+              <a href="%%view_email_url%%" style="color:#1f3a4d;">Visualizza nel browser</a> &middot;
+              <a href="%%unsub_center_url%%" style="color:#1f3a4d;">Annulla l'iscrizione</a>
+            </p>
+            <p style="margin:0;">%%Member_Busname%%<br>%%Member_Addr%%, %%Member_City%% %%Member_State%% %%Member_PostalCode%% %%Member_Country%%</p>
+          </td>
+        </tr>
+
+      </table>
+    </td>
+  </tr>
+</table>
+</body>
+</html>

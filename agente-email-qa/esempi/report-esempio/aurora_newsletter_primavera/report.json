@@ -1,0 +1,152 @@
+{
+ "name": "aurora_newsletter_primavera",
+ "source": "esempi/aurora_newsletter_primavera.html",
+ "mode": "deterministico",
+ "clients": [
+  "gmail",
+  "outlook_desktop",
+  "outlook_web",
+  "apple_mail",
+  "yahoo"
+ ],
+ "verdicts": {
+  "gmail": "OK",
+  "outlook_desktop": "OK",
+  "outlook_web": "OK",
+  "apple_mail": "OK",
+  "yahoo": "OK"
+ },
+ "verdicts_after_fix": {},
+ "summary": {
+  "alta": 0,
+  "media": 0,
+  "bassa": 2
+ },
+ "summary_after_fix": {},
+ "findings": [
+  {
+   "rule": "css-at-media",
+   "severity": "bassa",
+   "title": "Media query (@media)",
+   "detail": "non supportato su: Outlook desktop (Windows, motore Word).",
+   "fix": "Il layout deve restare leggibile anche senza media query (larghezza 600px, testo >= 14px).",
+   "kind": "compat",
+   "clients": {
+    "outlook_desktop": "n"
+   },
+   "client_severity": {
+    "outlook_desktop": "bassa"
+   },
+   "count": 1,
+   "snippet": "@media only screen and (max-width: 620px)",
+   "source": "https://www.caniemail.com/features/css-at-media/",
+   "id": "css-at-media"
+  },
+  {
+   "rule": "html-style",
+   "severity": "bassa",
+   "title": "Blocco <style> nell'head",
+   "detail": "supporto parziale su: Gmail (web + app), Outlook desktop (Windows, motore Word). Nota: Partial. Not supported inside the `<body>`. Buggy. `<style>` elements need to be declared before their rules are used.",
+   "fix": "Inlinea gli stili essenziali sugli elementi (alcuni client scartano o limitano il <style>).",
+   "kind": "compat",
+   "clients": {
+    "gmail": "a",
+    "outlook_desktop": "a"
+   },
+   "client_severity": {
+    "gmail": "bassa",
+    "outlook_desktop": "bassa"
+   },
+   "count": 1,
+   "snippet": "<style> con 182 caratteri",
+   "source": "https://www.caniemail.com/features/html-style/",
+   "id": "html-style"
+  }
+ ],
+ "remaining_after_fix": [],
+ "screens": [
+  {
+   "client": "gmail",
+   "viewport": "desktop",
+   "width": 800,
+   "dark": false,
+   "path": "esempi/report-esempio/aurora_newsletter_primavera/screens/gmail_desktop.jpg",
+   "height": 1012
+  },
+  {
+   "client": "gmail",
+   "viewport": "mobile",
+   "width": 390,
+   "dark": false,
+   "path": "esempi/report-esempio/aurora_newsletter_primavera/screens/gmail_mobile.jpg",
+   "height": 1187
+  },
+  {
+   "client": "outlook_desktop",
+   "viewport": "desktop",
+   "width": 800,
+   "dark": false,
+   "path": "esempi/report-esempio/aurora_newsletter_primavera/screens/outlook_desktop_desktop.jpg",
+   "height": 1012
+  },
+  {
+   "client": "outlook_web",
+   "viewport": "desktop",
+   "width": 800,
+   "dark": false,
+   "path": "esempi/report-esempio/aurora_newsletter_primavera/screens/outlook_web_desktop.jpg",
+   "height": 1012
+  },
+  {
+   "client": "apple_mail",
+   "viewport": "desktop",
+   "width": 800,
+   "dark": false,
+   "path": "esempi/report-esempio/aurora_newsletter_primavera/screens/apple_mail_desktop.jpg",
+   "height": 1012
+  },
+  {
+   "client": "apple_mail",
+   "viewport": "mobile",
+   "width": 390,
+   "dark": false,
+   "path": "esempi/report-esempio/aurora_newsletter_primavera/screens/apple_mail_mobile.jpg",
+   "height": 1187
+  },
+  {
+   "client": "apple_mail",
+   "viewport": "desktop",
+   "width": 800,
+   "dark": true,
+   "path": "esempi/report-esempio/aurora_newsletter_primavera/screens/apple_mail_desktop_dark.jpg",
+   "height": 1012
+  },
+  {
+   "client": "yahoo",
+   "viewport": "desktop",
+   "width": 800,
+   "dark": false,
+   "path": "esempi/report-esempio/aurora_newsletter_primavera/screens/yahoo_desktop.jpg",
+   "height": 1012
+  },
+  {
+   "client": "yahoo",
+   "viewport": "mobile",
+   "width": 390,
+   "dark": false,
+   "path": "esempi/report-esempio/aurora_newsletter_primavera/screens/yahoo_mobile.jpg",
+   "height": 1187
+  }
+ ],
+ "screens_fixed": [],
+ "seed": [],
+ "links": [],
+ "fix_log": [],
+ "ai": {},
+ "notes": [],
+ "timings": {
+  "analisi": 0.02,
+  "rendering": 2.87
+ },
+ "kb_generated": "2026-12-23"
+}

@@ -1,0 +1,1 @@
+{"descrizione": "AMPscript: ENDIF dimenticato, NEXT dimenticato, variabile @nome mai valorizzata, espressione inline non chiusa.", "regole_attese": ["MC-AMP-IF", "MC-AMP-FOR", "MC-AMP-VAR", "MC-AMP-INLINE"]}

@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "email-qa-agent"
+version = "1.0.0"
+description = "Agente AI locale per verificare le email di Marketing Cloud sui principali provider di posta"
+requires-python = ">=3.10"
+dependencies = [
+  "requests>=2.31",
+  "beautifulsoup4>=4.12",
+  "playwright>=1.44",
+  "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "python-docx>=1.1", "python-pptx>=1.0"]
+
+[project.scripts]
+email-qa = "email_qa.cli:main"
+
+[tool.setuptools]
+packages = ["email_qa"]
+
+[tool.setuptools.package-data]
+email_qa = ["knowledge/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

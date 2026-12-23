@@ -1,0 +1,1 @@
+{"descrizione": "Immagini: alt mancante, width mancante, URL http, formato WebP, immagine base64, email quasi solo immagini.", "regole_attese": ["Q-ALT", "Q-IMG-WIDTH", "Q-HTTP-IMG", "image-webp", "image-base64", "Q-IMG-ONLY"]}

@@ -1,0 +1,128 @@
+{
+ "name": "template_base",
+ "source": "../materiali-esercizi/template_base.html",
+ "mode": "deterministico",
+ "clients": [
+  "gmail",
+  "outlook_desktop",
+  "outlook_web",
+  "apple_mail",
+  "yahoo"
+ ],
+ "verdicts": {
+  "gmail": "OK",
+  "outlook_desktop": "OK",
+  "outlook_web": "OK",
+  "apple_mail": "OK",
+  "yahoo": "OK"
+ },
+ "verdicts_after_fix": {},
+ "summary": {
+  "alta": 0,
+  "media": 0,
+  "bassa": 1
+ },
+ "summary_after_fix": {},
+ "findings": [
+  {
+   "rule": "Q-TITLE",
+   "severity": "bassa",
+   "title": "<title> vuoto o mancante",
+   "detail": "Il titolo compare nella visualizzazione nel browser e per l'accessibilita'.",
+   "fix": "Inserisci l'oggetto dell'email nel <title>.",
+   "kind": "compat",
+   "clients": {},
+   "client_severity": {},
+   "count": 1,
+   "snippet": "",
+   "source": "",
+   "id": "Q-TITLE"
+  }
+ ],
+ "remaining_after_fix": [],
+ "screens": [
+  {
+   "client": "gmail",
+   "viewport": "desktop",
+   "width": 800,
+   "dark": false,
+   "path": "esempi/report-esempio/template_base/screens/gmail_desktop.jpg",
+   "height": 900
+  },
+  {
+   "client": "gmail",
+   "viewport": "mobile",
+   "width": 390,
+   "dark": false,
+   "path": "esempi/report-esempio/template_base/screens/gmail_mobile.jpg",
+   "height": 900
+  },
+  {
+   "client": "outlook_desktop",
+   "viewport": "desktop",
+   "width": 800,
+   "dark": false,
+   "path": "esempi/report-esempio/template_base/screens/outlook_desktop_desktop.jpg",
+   "height": 900
+  },
+  {
+   "client": "outlook_web",
+   "viewport": "desktop",
+   "width": 800,
+   "dark": false,
+   "path": "esempi/report-esempio/template_base/screens/outlook_web_desktop.jpg",
+   "height": 900
+  },
+  {
+   "client": "apple_mail",
+   "viewport": "desktop",
+   "width": 800,
+   "dark": false,
+   "path": "esempi/report-esempio/template_base/screens/apple_mail_desktop.jpg",
+   "height": 900
+  },
+  {
+   "client": "apple_mail",
+   "viewport": "mobile",
+   "width": 390,
+   "dark": false,
+   "path": "esempi/report-esempio/template_base/screens/apple_mail_mobile.jpg",
+   "height": 900
+  },
+  {
+   "client": "apple_mail",
+   "viewport": "desktop",
+   "width": 800,
+   "dark": true,
+   "path": "esempi/report-esempio/template_base/screens/apple_mail_desktop_dark.jpg",
+   "height": 900
+  },
+  {
+   "client": "yahoo",
+   "viewport": "desktop",
+   "width": 800,
+   "dark": false,
+   "path": "esempi/report-esempio/template_base/screens/yahoo_desktop.jpg",
+   "height": 900
+  },
+  {
+   "client": "yahoo",
+   "viewport": "mobile",
+   "width": 390,
+   "dark": false,
+   "path": "esempi/report-esempio/template_base/screens/yahoo_mobile.jpg",
+   "height": 900
+  }
+ ],
+ "screens_fixed": [],
+ "seed": [],
+ "links": [],
+ "fix_log": [],
+ "ai": {},
+ "notes": [],
+ "timings": {
+  "analisi": 0.02,
+  "rendering": 2.5
+ },
+ "kb_generated": "2026-12-23"
+}
