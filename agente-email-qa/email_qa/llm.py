@@ -1,4 +1,4 @@
-"""Client per endpoint compatibili con l'API OpenAI Chat Completions (Ollama, Azure OpenAI v1, GitHub Models, OpenAI)."""
+"""Client per endpoint compatibili con l'API OpenAI Chat Completions (Ollama, Azure OpenAI v1, OpenAI)."""
 from __future__ import annotations
 
 import requests

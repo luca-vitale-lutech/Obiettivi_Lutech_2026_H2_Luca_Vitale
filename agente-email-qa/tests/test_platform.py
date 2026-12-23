@@ -99,3 +99,29 @@ def test_agent_without_model_can_fail_or_fall_back(tmp_path, capsys, monkeypatch
     assert cli.main(["--config", "c.yaml", "agent", src, "--out", str(tmp_path / "o")]) == 0
     captured = capsys.readouterr()
     assert "modalita' deterministica" in captured.err and "deterministico (AI non disponibile)" in captured.out
+
+
+def test_agent_that_does_not_finish_is_not_labelled_as_ai(tmp_path, capsys, monkeypatch):
+    from email_qa.llm import LLMError
+
+    class BrokenLLM:
+        model = "modello-rotto"
+
+        def __init__(self, *_args, **_kwargs):
+            pass
+
+        def available(self):
+            return True
+
+        def chat(self, *_args, **_kwargs):
+            raise LLMError("Formato di risposta del modello inatteso.")
+
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(cli, "LLMClient", BrokenLLM)
+    (tmp_path / "c.yaml").write_text("stub_images: true\nclients: [apple_mail]\n", encoding="utf-8")
+    src = str(GOLDEN / "01_pulita.html")
+    assert cli.main(["--config", "c.yaml", "agent", src, "--out", str(tmp_path / "o")]) == 0
+    out = capsys.readouterr().out
+    assert "modalita': deterministico (agente AI qwen2.5:7b non completato)" in out
+    assert cli.main(["--config", "c.yaml", "agent", src, "--no-fallback", "--out", str(tmp_path / "o2")]) == 2
+    assert (tmp_path / "o2" / "report.html").exists()
