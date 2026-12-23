@@ -8,12 +8,24 @@ Controlla un'email di Marketing Cloud **prima dell'invio** e dice, per Gmail, Ou
 
 ## Prima di iniziare (una volta sola)
 
+**Opzione A – online, niente da installare (consigliata).** Ti basta l'accesso al repository del team su GitHub. Il referente ha già impostato le credenziali come *secret* del repository.
+
+**Opzione B – sul tuo PC.**
+
 1. Installa Python 3.10 o superiore e Chrome o Edge.
 2. Scarica la cartella `agente-email-qa` da SharePoint (o dal repository del team) ed esegui `pip install -r requirements.txt`.
 3. Copia `config.example.yaml` in `config.yaml`. Le credenziali di Marketing Cloud e Microsoft 365 **non si scrivono nel file**: si impostano come variabili d'ambiente (`MC_CLIENT_SECRET`, `M365_CLIENT_SECRET`, …). Chiedi i valori al referente del team.
-4. Facoltativo, per i commenti dell'AI: installa Ollama e scarica il modello indicato in `config.yaml` (`ollama pull qwen2.5:7b`).
+4. Facoltativo, per i commenti dell'AI: installa Ollama e scarica il modello indicato in `config.yaml` (`ollama pull qwen2.5:7b`), oppure indica in `config.yaml` l'endpoint aziendale (per esempio Azure OpenAI).
 
-## Uso in 3 passi
+## Uso online in 3 passi (opzione A)
+
+1. Nel repository vai su **Actions → Agente QA email (online) → Run workflow**.
+2. In **sorgente** scrivi `mc:name:Nome dell'email` oppure il percorso di un HTML caricato nel repository. Lascia **modalita** su `agent` e premi **Run workflow**.
+3. Dopo circa 30 secondi apri il run:
+   - il riepilogo mostra l'esito per client e i problemi da correggere;
+   - l'artifact `report-qa-email` contiene il report HTML con gli screenshot.
+
+## Uso sul PC in 3 passi (opzione B)
 
 1. **Lancia il controllo** dalla cartella `agente-email-qa`:
    - da file: `python -m email_qa agent percorso/email.html`
@@ -39,6 +51,7 @@ Ogni problema ha un ID stabile (per esempio `css-display-flex`), i client coinvo
 - Le anteprime sono **emulazioni**: mostrano dove il layout si rompe, ma non sono una foto del client reale. Per campagne ad alto valore fai sempre un controllo visivo a campione su Outlook desktop e Gmail.
 - L'AMPscript non viene eseguito in anteprima: la personalizzazione reale si vede solo con l'invio di test (`--seed`).
 - Non inserire dati reali di clienti negli HTML di prova. L'anteprima usa il contatto di test definito in `config.yaml`.
+- Online: in un repository pubblico log e report sono visibili a tutti. Per email di clienti usa solo il repository privato del team.
 - Se il modello AI non risponde, l'agente lo dichiara e produce comunque il report con le sole regole.
 
 ## Problemi frequenti
