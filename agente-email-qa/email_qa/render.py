@@ -78,7 +78,7 @@ def render_all(html: str, clients: list, outdir, kb: dict | None = None, viewpor
                 for vp_name, dark in plan:
                     vp = viewports[vp_name]
                     ctx = browser.new_context(viewport={"width": vp["width"], "height": 900},
-                                              device_scale_factor=vp["scale"],
+                                              device_scale_factor=vp["scale"], java_script_enabled=False,
                                               color_scheme="dark" if dark else "light")
                     page = ctx.new_page()
                     if stub_images:

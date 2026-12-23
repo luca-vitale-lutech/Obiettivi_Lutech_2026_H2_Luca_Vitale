@@ -22,7 +22,7 @@ Prima della consegna di una campagna, l'operatore: invia l'email di test a più 
 
 **Principio di progetto (accuratezza):** i *fatti* (problemi, gravità, client coinvolti) li produce solo il motore di regole deterministico, basato sui dati pubblici di [Can I email](https://www.caniemail.com) (licenza MIT). L'AI decide l'ordine delle operazioni, propone correzioni e scrive il commento, ma:
 
-- ogni correzione proposta dall'AI viene **accettata solo se una nuova analisi conferma meno problemi e nessun problema nuovo** di gravità media/alta;
+- ogni correzione proposta dall'AI viene **accettata solo se una nuova analisi conferma meno problemi gravi e nessun problema nuovo** di gravità media/alta; è rifiutata se tocca l'AMPscript (`%%…%%`) o se elimina link, immagini o testo dell'email;
 - gli ID di problema citati dall'AI sono controllati: quelli inesistenti vengono scartati e segnalati;
 - se il modello non risponde o non completa il lavoro, il report viene prodotto comunque in modalità deterministica.
 
@@ -99,7 +99,7 @@ email_qa/
 esempi/        email di esempio Aurora Outdoor + golden/ (accuratezza) + report-esempio/
 metrics/       runs.csv (tempi automatici) e baseline_manuale.csv (da compilare)
 docs/          linee guida per i colleghi, presentazione, stato dell'obiettivo
-tests/         58 test (pytest)
+tests/         69 test (pytest)
 tools/         genera_documenti.py (docx e pptx)
 ```
 

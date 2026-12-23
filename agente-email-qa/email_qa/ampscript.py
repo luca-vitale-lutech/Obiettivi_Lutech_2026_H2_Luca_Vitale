@@ -22,22 +22,44 @@ def _clean(code: str) -> str:
     return STRING_RE.sub('""', COMMENT_RE.sub("", code))
 
 
+def unclosed_delimiters(html: str) -> tuple:
+    """Conta blocchi %%[ e espressioni %%= senza chiusura, scorrendo il testo in ordine.
+
+    Le stringhe di personalizzazione (%%nome%%, anche dopo un '=' come in ?id=%%_subscriberkey%%)
+    non sono aperture e non vengono contate.
+    """
+    unclosed = {"%%[": 0, "%%=": 0}
+    closers = {"%%[": "]%%", "%%=": "=%%"}
+    pos = 0
+    opener = re.compile(r"%%\[|%%=")
+    while True:
+        m = opener.search(html, pos)
+        if not m:
+            break
+        kind = m.group(0)
+        end = html.find(closers[kind], m.end())
+        nxt = opener.search(html, m.end())
+        if end == -1 or (nxt is not None and nxt.start() < end):
+            unclosed[kind] += 1
+            pos = m.end()
+        else:
+            pos = end + 3
+    return unclosed["%%["], unclosed["%%="]
+
+
 def check_ampscript(html: str) -> list:
     findings = []
-    starts_block, ends_block = html.count("%%["), html.count("]%%")
-    starts_inline = len(re.findall(r"%%=", html))
-    ends_inline = len(re.findall(r"=%%", html))
-    if starts_block != ends_block:
+    open_blocks, open_inline = unclosed_delimiters(html)
+    if open_blocks:
         findings.append(Finding(
             "MC-AMP-BLOCCO", "alta", "Blocco AMPscript non chiuso",
-            f"Trovati {starts_block} '%%[' e {ends_block} ']%%': l'email mostrera' codice grezzo o andra' in errore.",
-            "Chiudi ogni blocco %%[ ... ]%% con ]%%.", kind="marketing-cloud", count=abs(starts_block - ends_block)))
-    if starts_inline != ends_inline:
+            f"{open_blocks} blocco/i '%%[' senza ']%%': l'email mostrera' codice grezzo o andra' in errore.",
+            "Chiudi ogni blocco %%[ ... ]%% con ]%%.", kind="marketing-cloud", count=open_blocks))
+    if open_inline:
         findings.append(Finding(
             "MC-AMP-INLINE", "alta", "Espressione AMPscript inline non chiusa",
-            f"Trovati {starts_inline} '%%=' e {ends_inline} '=%%'.",
-            "Chiudi ogni espressione %%=funzione()=%% con =%%.", kind="marketing-cloud",
-            count=abs(starts_inline - ends_inline)))
+            f"{open_inline} espressione/i '%%=' senza '=%%'.",
+            "Chiudi ogni espressione %%=funzione()=%% con =%%.", kind="marketing-cloud", count=open_inline))
 
     blocks = [_clean(m.group(1)) for m in BLOCK_RE.finditer(html)]
     joined = "\n".join(blocks)
@@ -59,14 +81,9 @@ def check_ampscript(html: str) -> list:
 
     assigned = set()
     for code in blocks:
-        for m in re.finditer(r"\b(?:SET|VAR)\b([^\n\]]*)", code, re.I):
-            segment = m.group(0)
-            if re.match(r"\s*VAR\b", segment, re.I):
-                assigned.update(v.lower() for v in VAR_RE.findall(segment))
-            else:
-                first = VAR_RE.search(segment)
-                if first:
-                    assigned.add(first.group(1).lower())
+        assigned.update(v.lower() for v in re.findall(r"\bSET\s+@(\w+)", code, re.I))
+        for m in re.finditer(r"\bVAR\s+((?:@\w+\s*,?\s*)+)", code, re.I):
+            assigned.update(v.lower() for v in VAR_RE.findall(m.group(1)))
         assigned.update(v.lower() for v in re.findall(r"\bFOR\s+@(\w+)", code, re.I))
     used = set()
     for code in _code_of(html):

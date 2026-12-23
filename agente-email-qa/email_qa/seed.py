@@ -14,7 +14,11 @@ from email import message_from_bytes
 from email.header import decode_header, make_header
 from email.utils import parsedate_to_datetime
 
+from .graph import GraphError
 from .models import Finding, SeedResult
+
+IMAP_TIMEOUT = 30
+FINAL_ERRORS = (RuntimeError, GraphError, imaplib.IMAP4.error)
 
 SPAM_FOLDERS = {"gmail": "[Gmail]/Spam", "yahoo": "Bulk", "outlook": "Junk", "icloud": "Junk"}
 
@@ -47,7 +51,7 @@ def check_graph(graph, mbox: dict, since: datetime, subject_contains: str):
 
 
 def check_imap(mbox: dict, since: datetime, subject_contains: str, factory=imaplib.IMAP4_SSL):
-    conn = factory(mbox["host"])
+    conn = factory(mbox["host"], timeout=IMAP_TIMEOUT)
     try:
         conn.login(mbox["user"], mbox["password"])
         spam = mbox.get("spam_folder") or SPAM_FOLDERS.get(mbox.get("provider_key", ""), "Spam")
@@ -91,7 +95,7 @@ def wait_for_delivery(mailboxes: list, since: datetime, subject_contains: str, w
                       poll_seconds: float, graph=None, imap_factory=imaplib.IMAP4_SSL,
                       sleep=time.sleep, monotonic=time.monotonic) -> list:
     pending = {m["name"]: m for m in mailboxes}
-    results = {}
+    results, last_error = {}, {}
     deadline = monotonic() + wait_seconds
     while True:
         for name, mbox in list(pending.items()):
@@ -102,9 +106,12 @@ def wait_for_delivery(mailboxes: list, since: datetime, subject_contains: str, w
                     res = check_graph(graph, mbox, since, subject_contains)
                 else:
                     res = check_imap(mbox, since, subject_contains, imap_factory)
-            except Exception as exc:  # noqa: BLE001 - una casella in errore non ferma le altre
+            except FINAL_ERRORS as exc:   # credenziali o configurazione errate: inutile riprovare
                 results[name] = SeedResult(name, mbox.get("provider", name), False, note=f"errore: {type(exc).__name__}")
                 del pending[name]
+                continue
+            except Exception as exc:  # noqa: BLE001 - errore di rete transitorio: si riprova fino alla scadenza
+                last_error[name] = type(exc).__name__
                 continue
             if res:
                 results[name] = res
@@ -113,7 +120,8 @@ def wait_for_delivery(mailboxes: list, since: datetime, subject_contains: str, w
             break
         sleep(poll_seconds)
     for name, mbox in pending.items():
-        results[name] = SeedResult(name, mbox.get("provider", name), False, note="non ricevuto entro il tempo massimo")
+        note = f"errore: {last_error[name]}" if name in last_error else "non ricevuto entro il tempo massimo"
+        results[name] = SeedResult(name, mbox.get("provider", name), False, note=note)
     return [results[m["name"]] for m in mailboxes]
 
 

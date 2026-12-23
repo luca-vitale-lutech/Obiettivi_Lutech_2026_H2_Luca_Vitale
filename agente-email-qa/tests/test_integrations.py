@@ -163,7 +163,7 @@ class FakeIMAP:
     mailbox = {"INBOX": [], "[Gmail]/Spam": []}
     logged_out = False
 
-    def __init__(self, host):
+    def __init__(self, host, timeout=None):
         self.host, self.folder = host, None
 
     def login(self, user, password):
@@ -225,7 +225,7 @@ def test_one_failing_mailbox_does_not_stop_the_others():
     boxes = [{"name": "rotta", "kind": "imap", "host": "x", "user": "u", "password": "p"},
              {"name": "ok", "kind": "graph", "user": "u"}]
     res = wait_for_delivery(boxes, SINCE, "saldi", 0, 1, graph=FakeGraph({"inbox": [graph_msg("Saldi")]}),
-                            imap_factory=lambda host: (_ for _ in ()).throw(OSError("rete")))
+                            imap_factory=lambda host, timeout=None: (_ for _ in ()).throw(OSError("rete")))
     assert [r.found for r in res] == [False, True] and "OSError" in res[0].note
 
 

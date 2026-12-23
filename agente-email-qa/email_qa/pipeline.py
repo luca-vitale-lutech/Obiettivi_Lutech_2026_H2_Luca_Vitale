@@ -7,6 +7,8 @@ import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from bs4 import BeautifulSoup
+
 from . import links as linkmod
 from .analyzer import analyze, client_verdicts, summarize
 from .config import is_set
@@ -28,6 +30,20 @@ def slugify(text: str) -> str:
 
 def score(findings: list) -> int:
     return sum(SCORE[f.severity] for f in findings)
+
+
+def serious_score(findings: list) -> int:
+    return sum(SCORE[f.severity] for f in findings if f.severity != "bassa")
+
+
+def _signature(html: str) -> dict:
+    """Misura di quanto contenuto ha l'email: serve a rifiutare correzioni che cancellano codice."""
+    soup = BeautifulSoup(html, "html.parser")
+    style = sum(len(s.get_text()) for s in soup.find_all("style"))
+    for t in soup(["style", "script", "head", "title"]):
+        t.decompose()
+    text = re.sub(r"\s+", " ", soup.get_text(" ", strip=True))
+    return {"links": len(soup.find_all("a")), "images": len(soup.find_all("img")), "text": len(text), "style": style}
 
 
 class QASession:
@@ -131,7 +147,10 @@ class QASession:
         before = list(self.findings_core)
         candidate, applied, rejected = self.html, [], []
         for p in patches or []:
-            find, repl = p.get("find", ""), p.get("replace", "")
+            find, repl = str(p.get("find", "")), str(p.get("replace", ""))
+            if "%%" in find or "%%" in repl:
+                rejected.append({"find": find[:80], "motivo": "AMPscript e stringhe di personalizzazione (%%...%%) non si modificano"})
+                continue
             if not find or candidate.count(find) != 1:
                 rejected.append({"find": find[:80], "motivo": "testo non trovato o ambiguo (deve comparire una sola volta)"})
                 continue
@@ -142,10 +161,19 @@ class QASession:
         after = analyze(candidate, self.clients, self.kb)
         new_rules = {f.rule for f in after} - {f.rule for f in before}
         new_serious = [f for f in after if f.rule in new_rules and SEV_RANK[f.severity] >= SEV_RANK["media"]]
-        accepted = score(after) < score(before) and not new_serious
+        sig_before, sig_after = _signature(self.html), _signature(candidate)
+        preserved = (sig_after["links"] >= sig_before["links"] and sig_after["images"] >= sig_before["images"]
+                     and sig_after["text"] >= 0.9 * sig_before["text"])
+        # i problemi di gravita' bassa si "risolvono" anche cancellando gli stili: contano solo se gli stili restano
+        improved = (serious_score(after) < serious_score(before)
+                    or (serious_score(after) == serious_score(before) and score(after) < score(before)
+                        and sig_after["style"] >= 0.5 * sig_before["style"]))
+        accepted = improved and not new_serious and preserved
         result = {"accepted": accepted, "applied": len(applied), "rejected": rejected,
                   "before": summarize(before), "after": summarize(after),
                   "new_findings": [f.rule for f in new_serious]}
+        if improved and not new_serious and not preserved:
+            result["reason"] = "la correzione elimina link, immagini o testo dell'email"
         if accepted:
             if not self.fixed_html:
                 self.initial_findings = copy.deepcopy(self.findings)

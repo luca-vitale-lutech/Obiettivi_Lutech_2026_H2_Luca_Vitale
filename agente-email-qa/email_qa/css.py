@@ -23,9 +23,8 @@ class Rule:
 
     @property
     def at_name(self) -> str:
-        if not self.prelude.startswith("@"):
-            return ""
-        return re.match(r"@([\w-]+)", self.prelude).group(1).lower()
+        m = re.match(r"@([\w-]+)", self.prelude)
+        return m.group(1).lower() if m else ""
 
 
 _COMMENT = re.compile(r"/\*.*?\*/", re.S)

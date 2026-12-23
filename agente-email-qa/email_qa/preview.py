@@ -23,13 +23,21 @@ DEFAULTS = {
 STRING_RE = re.compile(r"%%([A-Za-z_][\w. -]*?)%%")
 
 
+def split_subscriber_spec(spec: str) -> tuple:
+    """'percorso.csv[:ContactKey]' -> (percorso, chiave). Gestisce anche C:\\dati\\x.csv[:C001]."""
+    drive = re.match(r"^[A-Za-z]:[\\/]", spec)
+    head, tail = (spec[:2], spec[2:]) if drive else ("", spec)
+    if ":" in tail:
+        body, _, key = tail.rpartition(":")
+        return head + body, key
+    return spec, ""
+
+
 def load_subscriber(spec: str | None) -> dict:
     """spec = 'percorso.csv' (prima riga) oppure 'percorso.csv:C001' (ContactKey)."""
     if not spec:
         return {}
-    path, _, key = spec.partition(":")
-    if len(path) == 1 and key.startswith(("\\", "/")):  # percorso Windows tipo C:\dati\x.csv
-        path, key = spec, ""
+    path, key = split_subscriber_spec(spec)
     with open(Path(path), encoding="utf-8-sig", newline="") as fh:
         for row in csv.DictReader(fh):
             if not key or row.get("ContactKey") == key:

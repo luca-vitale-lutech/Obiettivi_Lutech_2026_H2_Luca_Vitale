@@ -95,6 +95,15 @@ def emulate(html: str, client: str, kb: dict) -> str:
 
     soup = BeautifulSoup(html, "html.parser")
 
+    # i client di posta non eseguono script e non seguono redirect o frame
+    for el in soup.find_all(["script", "iframe", "frame", "frameset", "embed"]):
+        el.decompose()
+    for el in soup.find_all("meta", attrs={"http-equiv": re.compile("refresh", re.I)}):
+        el.decompose()
+    for el in soup.find_all(True):
+        for attr in [a for a in el.attrs if a.lower().startswith("on")]:
+            del el[attr]
+
     for tag_name, slug in rules.TAG_MAP.items():
         if not unsupported(slug):
             continue

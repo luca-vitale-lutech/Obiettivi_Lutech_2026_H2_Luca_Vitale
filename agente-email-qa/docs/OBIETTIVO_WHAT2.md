@@ -9,7 +9,7 @@
 |---|---|---|---|
 | **3** | Processo ripetitivo individuato + PoC basato su AI | Fatto | [`README.md`](../README.md): processo, architettura, limiti |
 | **3** | Script / prompt strutturati che automatizzano almeno una fase | Fatto | `python -m email_qa check/agent`; prompt di sistema e strumenti in `email_qa/agent.py` |
-| **3** | Collaudo su almeno 1 caso d'uso reale | Fatto *(sui materiali dell'obiettivo 3)* | `template_base.html` (ES_Template_Base) e newsletter Aurora Outdoor in [`esempi/report-esempio`](../esempi/report-esempio); 58 test automatici |
+| **3** | Collaudo su almeno 1 caso d'uso reale | Fatto *(sui materiali dell'obiettivo 3)* | `template_base.html` (ES_Template_Base) e newsletter Aurora Outdoor in [`esempi/report-esempio`](../esempi/report-esempio); 69 test automatici |
 | **3** | Presentazione al team | Materiale pronto, **da svolgere** | [`PRESENTAZIONE_TEAM.pptx`](PRESENTAZIONE_TEAM.pptx) (10 minuti, demo inclusa) |
 | **4** | Soluzione funzionante integrata con Marketing Cloud e/o Microsoft 365 | Codice pronto e testato con risposte simulate; **da validare sul tenant** | `mc.py` (Content Builder, Transactional Messaging), `graph.py` (SharePoint, caselle M365), `seed.py` (IMAP) |
 | **4** | Riduzione documentata dei tempi ≥ 30 % | Strumento di misura pronto; **serve la baseline manuale** | `python -m email_qa tempi` + protocollo qui sotto |
@@ -24,7 +24,7 @@
 - **Template reale** `template_base.html`: 5 client OK, 1 solo avviso di gravità bassa (`<title>` vuoto).
 - **Newsletter “moderna”** (flex, position, sfondo CSS, WebP…): Gmail, Outlook desktop, Outlook web e Yahoo **KO**, Apple Mail ATTENZIONE; 5 problemi alti, 14 medi, 6 bassi.
 - **Tempo di elaborazione automatica:** 2,1–2,6 secondi per analisi e 9 anteprime (9 esecuzioni in [`metrics/runs.csv`](../metrics/runs.csv)).
-- **Test:** 58 test automatici (`python -m pytest -q`), nessuna chiamata di rete reale.
+- **Test:** 69 test automatici (`python -m pytest -q`), nessuna chiamata di rete reale.
 
 ## Cosa serve da te (non posso farlo io)
 

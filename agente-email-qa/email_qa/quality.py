@@ -45,7 +45,7 @@ def check_quality(html: str, soup, clients: list) -> list:
                            f"L'HTML pesa {raw_bytes / 1024:.0f} KB: Marketing Cloud aggiunge link di tracking e puo' superare i 102 KB dopo l'invio.",
                            "Riduci l'HTML sotto ~80 KB.", clients={"gmail": "a"}, client_severity={"gmail": "media"}))
 
-    if not re.match(r"\s*(<!--.*?-->\s*)*<!doctype\s+html", html, re.I | re.S):
+    if not re.match(r"\s*(?:<!--(?:(?!-->).)*-->\s*)*<!doctype\s+html", html, re.I | re.S):
         out.append(Finding("Q-DOCTYPE", "bassa", "DOCTYPE mancante",
                            "Senza DOCTYPE alcuni client usano la modalita' quirks e cambiano margini e dimensioni.",
                            "Aggiungi <!DOCTYPE html> come prima riga."))
@@ -140,7 +140,8 @@ def check_quality(html: str, soup, clients: list) -> list:
                            'Aggiungi un link con %%unsub_center_url%% o %%profile_center_url%% (come nel footer di ES_Template_Base).',
                            kind="marketing-cloud"))
     if not re.search(r"%%\s*Member_(Addr|Busname)\s*%%", html, re.I) and not re.search(
-            r"\b(via|viale|piazza|corso|street|avenue)\b[^<]{2,40}\d", text, re.I):
+            r"\b(?i:via|viale|piazza|corso|largo|strada)\s+[A-Z][\w'’]+(?:\s+\w+){0,3}?,?\s+\d{1,4}\b", text) and not re.search(
+            r"\b\d{1,5}\s+[A-Z]\w+(?:\s+[A-Z]\w+)?\s+(?:Street|St\.|Avenue|Ave\.?|Road|Rd\.)", text):
         out.append(Finding("MC-ADDRESS", "media", "Indirizzo del mittente non rilevato",
                            "Non e' presente l'indirizzo fisico del mittente (CAN-SPAM / buone pratiche).",
                            "Inserisci %%Member_Addr%% e %%Member_Busname%% nel footer.", kind="marketing-cloud"))
